@@ -372,23 +372,23 @@ Component({
       tongueLine.position.set(0, -0.6, 1.26)
       group.add(tongueLine)
 
-      const eyeGeo = new THREE.SphereGeometry(0.14, 24, 18)
+      const eyeGeo = new THREE.SphereGeometry(0.135, 24, 18)
       const eyeLeft = new THREE.Mesh(eyeGeo, eyeMaterial)
-      eyeLeft.scale.set(0.9, 1.06, 0.64)
-      eyeLeft.position.set(-0.42, 0.2, 1.12)
+      eyeLeft.scale.set(0.86, 1.12, 0.64)
+      eyeLeft.position.set(-0.36, 0.19, 1.12)
       group.add(eyeLeft)
       const eyeRight = new THREE.Mesh(eyeGeo, eyeMaterial)
-      eyeRight.scale.set(0.9, 1.06, 0.64)
-      eyeRight.position.set(0.42, 0.2, 1.12)
+      eyeRight.scale.set(0.86, 1.12, 0.64)
+      eyeRight.position.set(0.36, 0.19, 1.12)
       group.add(eyeRight)
       this.eyes = [eyeLeft, eyeRight]
 
       const eyeHighlightGeo = new THREE.SphereGeometry(0.034, 10, 8)
       const eyeLeftHighlight = new THREE.Mesh(eyeHighlightGeo, highlight)
-      eyeLeftHighlight.position.set(-0.46, 0.26, 1.22)
+      eyeLeftHighlight.position.set(-0.39, 0.25, 1.22)
       group.add(eyeLeftHighlight)
       const eyeRightHighlight = new THREE.Mesh(eyeHighlightGeo, highlight)
-      eyeRightHighlight.position.set(0.38, 0.26, 1.22)
+      eyeRightHighlight.position.set(0.33, 0.25, 1.22)
       group.add(eyeRightHighlight)
       this.eyeHighlights = [eyeLeftHighlight, eyeRightHighlight]
 
@@ -436,6 +436,7 @@ Component({
     updateThreeDog(time) {
       const elapsed = time / 1000
       const target = this.lookRotation || { x: 0, y: 0 }
+      const gaze = this.gazeVector || { x: 0, y: 0 }
       const trainingBoost = this.properties.training ? 1.4 : 1
       const barkBoost = this.data.barking ? 1.08 : 1
       const baseScale = this.dogBaseScale || 1.62
@@ -462,24 +463,24 @@ Component({
       }
 
       if (this.eyes && this.eyes.length === 2) {
-        const eyeOffset = clamp(target.y * 0.12, -0.05, 0.05)
-        const eyeLift = clamp(target.x * 0.14, -0.045, 0.045)
+        const eyeOffset = clamp(gaze.x * 0.08, -0.08, 0.08)
+        const eyeLift = clamp(gaze.y * 0.06, -0.06, 0.06)
         const eyeScale = this.data.barking ? 1.16 : 1
-        this.eyes[0].position.y = 0.18 + eyeLift
-        this.eyes[1].position.y = 0.18 + eyeLift
-        this.eyes[0].position.x = -0.4 + eyeOffset
-        this.eyes[1].position.x = 0.4 + eyeOffset
-        this.eyes[0].scale.set(0.92 * eyeScale, 1.08 * eyeScale, 0.66 * eyeScale)
-        this.eyes[1].scale.set(0.92 * eyeScale, 1.08 * eyeScale, 0.66 * eyeScale)
+        this.eyes[0].position.y = 0.19 + eyeLift
+        this.eyes[1].position.y = 0.19 + eyeLift
+        this.eyes[0].position.x = -0.36 + eyeOffset
+        this.eyes[1].position.x = 0.36 + eyeOffset
+        this.eyes[0].scale.set(0.86 * eyeScale, 1.12 * eyeScale, 0.64 * eyeScale)
+        this.eyes[1].scale.set(0.86 * eyeScale, 1.12 * eyeScale, 0.64 * eyeScale)
       }
 
       if (this.eyeHighlights && this.eyeHighlights.length === 2) {
-        const shineOffset = clamp(target.y * 0.1, -0.04, 0.04)
-        const shineLift = clamp(target.x * 0.12, -0.04, 0.04)
-        this.eyeHighlights[0].position.x = -0.44 + shineOffset
-        this.eyeHighlights[1].position.x = 0.36 + shineOffset
-        this.eyeHighlights[0].position.y = 0.24 + shineLift
-        this.eyeHighlights[1].position.y = 0.24 + shineLift
+        const shineOffset = clamp(gaze.x * 0.055, -0.055, 0.055)
+        const shineLift = clamp(gaze.y * 0.045, -0.045, 0.045)
+        this.eyeHighlights[0].position.x = -0.39 + shineOffset
+        this.eyeHighlights[1].position.x = 0.33 + shineOffset
+        this.eyeHighlights[0].position.y = 0.25 + shineLift
+        this.eyeHighlights[1].position.y = 0.25 + shineLift
       }
 
       if (this.ears && this.ears.length === 2) {
@@ -722,8 +723,12 @@ Component({
       }
 
       this.lookRotation = {
-        x: clamp((-dy / 150) * 0.55, -0.55, 0.55),
-        y: clamp((dx / 150) * 0.85, -0.92, 0.92)
+        x: clamp((-dy / 180) * 0.22, -0.22, 0.22),
+        y: clamp((dx / 180) * 0.28, -0.28, 0.28)
+      }
+      this.gazeVector = {
+        x: clamp(dx / 140, -1, 1),
+        y: clamp(-dy / 140, -1, 1)
       }
 
       this.setData({
