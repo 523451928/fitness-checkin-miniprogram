@@ -183,8 +183,8 @@ Component({
           this.scene = new THREE.Scene()
           this.scene.background = new THREE.Color(0xf7fbff)
           this.scene.fog = null
-          this.camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
-          this.camera.position.set(0, 0, 4.0)
+          this.camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100)
+          this.camera.position.set(0, 0, 7.8)
           this.dogPulse = 1
           this.lookRotation = { x: 0, y: 0 }
 
@@ -228,7 +228,7 @@ Component({
         specular: 0x8f6430
       })
       const skinLight = new THREE.MeshPhongMaterial({
-        color: 0xf3cf88,
+        color: 0xf9dda0,
         shininess: 64,
         specular: 0xa87935
       })
@@ -287,31 +287,31 @@ Component({
       }
 
       const faceShadow = new THREE.Mesh(
-        new THREE.CircleGeometry(1.33, 48),
+        new THREE.CircleGeometry(1.42, 56),
         new THREE.MeshBasicMaterial({
           color: 0x172033,
           transparent: true,
           opacity: 0.12
         })
       )
-      faceShadow.position.set(0.13, -0.11, -0.62)
-      faceShadow.scale.set(1.08, 0.96, 1)
+      faceShadow.position.set(0.16, -0.14, -0.62)
+      faceShadow.scale.set(1.08, 0.94, 1)
       group.add(faceShadow)
 
       const earGeo = new THREE.SphereGeometry(0.5, 32, 22)
       const makeEar = (side) => {
         const ear = new THREE.Mesh(earGeo, patch)
-        ear.scale.set(0.7, 1.48, 0.46)
-        ear.position.set(side * 0.91, 0.06, -0.1)
-        ear.rotation.z = side * 0.28
+        ear.scale.set(0.72, 1.58, 0.48)
+        ear.position.set(side * 0.92, 0.03, -0.1)
+        ear.rotation.z = side * 0.31
         ear.rotation.y = side * -0.12
         group.add(ear)
         addOutline(ear, 1.08)
 
         const inner = new THREE.Mesh(new THREE.SphereGeometry(0.3, 24, 16), innerEar)
-        inner.scale.set(0.62, 1.18, 0.28)
-        inner.position.set(side * 0.92, 0.02, 0.1)
-        inner.rotation.z = side * 0.22
+        inner.scale.set(0.66, 1.26, 0.28)
+        inner.position.set(side * 0.93, -0.01, 0.12)
+        inner.rotation.z = side * 0.25
         inner.rotation.y = side * -0.08
         group.add(inner)
         return ear
@@ -321,46 +321,46 @@ Component({
       const earRight = makeEar(1)
       this.ears = [earLeft, earRight]
 
-      const head = addSphere(1.02, skin, [1.16, 1.1, 0.9], [0, 0.1, 0])
+      const head = addSphere(1.02, skin, [1.18, 1.1, 0.88], [0, 0.08, 0])
       addOutline(head, 1.075)
       this.head = head
 
-      const foreheadPatch = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 16), skinLight)
-      foreheadPatch.scale.set(1.2, 0.72, 0.28)
-      foreheadPatch.position.set(-0.18, 0.48, 0.82)
+      const foreheadPatch = new THREE.Mesh(new THREE.SphereGeometry(0.25, 24, 16), skinLight)
+      foreheadPatch.scale.set(1.36, 0.72, 0.2)
+      foreheadPatch.position.set(-0.18, 0.49, 0.8)
       foreheadPatch.rotation.z = -0.16
       group.add(foreheadPatch)
 
-      const muzzleBase = addSphere(0.58, cream, [1.32, 0.82, 0.5], [0, -0.31, 0.94])
+      const muzzleBase = addSphere(0.58, cream, [1.42, 0.86, 0.5], [0, -0.34, 0.94])
       addOutline(muzzleBase, 1.055)
       this.muzzle = muzzleBase
 
-      const leftCheek = addSphere(0.31, cream, [0.98, 0.78, 0.36], [-0.32, -0.34, 1.1])
-      const rightCheek = addSphere(0.31, cream, [0.98, 0.78, 0.36], [0.32, -0.34, 1.1])
+      const leftCheek = addSphere(0.32, cream, [1.02, 0.8, 0.36], [-0.36, -0.35, 1.1])
+      const rightCheek = addSphere(0.32, cream, [1.02, 0.8, 0.36], [0.36, -0.35, 1.1])
       this.cheeks = [leftCheek, rightCheek]
 
-      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 16), dark)
-      nose.scale.set(1.26, 0.86, 0.72)
-      nose.position.set(0, -0.17, 1.3)
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), dark)
+      nose.scale.set(1.22, 0.84, 0.72)
+      nose.position.set(0, -0.22, 1.32)
       group.add(nose)
       this.nose = nose
 
-      const mouthLeft = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.021, 8, 22, Math.PI), dark)
-      mouthLeft.position.set(-0.09, -0.36, 1.22)
+      const mouthLeft = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.024, 8, 24, Math.PI), dark)
+      mouthLeft.position.set(-0.1, -0.42, 1.24)
       mouthLeft.rotation.x = Math.PI / 2
       mouthLeft.rotation.z = Math.PI * 0.96
       group.add(mouthLeft)
 
-      const mouthRight = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.021, 8, 22, Math.PI), dark)
-      mouthRight.position.set(0.09, -0.36, 1.22)
+      const mouthRight = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.024, 8, 24, Math.PI), dark)
+      mouthRight.position.set(0.1, -0.42, 1.24)
       mouthRight.rotation.x = Math.PI / 2
       mouthRight.rotation.z = Math.PI * 1.04
       group.add(mouthRight)
       this.mouth = [mouthLeft, mouthRight]
 
-      const tongueMesh = new THREE.Mesh(new THREE.SphereGeometry(0.105, 20, 14), tongue)
-      tongueMesh.scale.set(0.86, 1.45, 0.58)
-      tongueMesh.position.set(0, -0.48, 1.17)
+      const tongueMesh = new THREE.Mesh(new THREE.SphereGeometry(0.12, 22, 16), tongue)
+      tongueMesh.scale.set(0.84, 1.55, 0.58)
+      tongueMesh.position.set(0, -0.56, 1.17)
       group.add(tongueMesh)
       this.tongue = tongueMesh
 
@@ -369,33 +369,33 @@ Component({
         transparent: true,
         opacity: 0.46
       }))
-      tongueLine.position.set(0, -0.5, 1.25)
+      tongueLine.position.set(0, -0.58, 1.25)
       group.add(tongueLine)
 
-      const eyeGeo = new THREE.SphereGeometry(0.11, 22, 16)
+      const eyeGeo = new THREE.SphereGeometry(0.135, 24, 18)
       const eyeLeft = new THREE.Mesh(eyeGeo, eyeMaterial)
-      eyeLeft.scale.set(0.96, 1.16, 0.72)
-      eyeLeft.position.set(-0.36, 0.18, 1.08)
+      eyeLeft.scale.set(0.92, 1.08, 0.66)
+      eyeLeft.position.set(-0.4, 0.18, 1.12)
       group.add(eyeLeft)
       const eyeRight = new THREE.Mesh(eyeGeo, eyeMaterial)
-      eyeRight.scale.set(0.96, 1.16, 0.72)
-      eyeRight.position.set(0.36, 0.18, 1.08)
+      eyeRight.scale.set(0.92, 1.08, 0.66)
+      eyeRight.position.set(0.4, 0.18, 1.12)
       group.add(eyeRight)
       this.eyes = [eyeLeft, eyeRight]
 
-      const eyeHighlightGeo = new THREE.SphereGeometry(0.032, 10, 8)
+      const eyeHighlightGeo = new THREE.SphereGeometry(0.036, 10, 8)
       const eyeLeftHighlight = new THREE.Mesh(eyeHighlightGeo, highlight)
-      eyeLeftHighlight.position.set(-0.39, 0.23, 1.17)
+      eyeLeftHighlight.position.set(-0.44, 0.24, 1.22)
       group.add(eyeLeftHighlight)
       const eyeRightHighlight = new THREE.Mesh(eyeHighlightGeo, highlight)
-      eyeRightHighlight.position.set(0.33, 0.23, 1.17)
+      eyeRightHighlight.position.set(0.36, 0.24, 1.22)
       group.add(eyeRightHighlight)
       this.eyeHighlights = [eyeLeftHighlight, eyeRightHighlight]
 
       group.rotation.x = -0.02
       group.rotation.y = -0.08
       group.position.set(0, -0.02, 0)
-      this.dogBaseScale = 1.64
+      this.dogBaseScale = 1.62
       group.scale.set(this.dogBaseScale, this.dogBaseScale, this.dogBaseScale)
     },
 
@@ -438,7 +438,7 @@ Component({
       const target = this.lookRotation || { x: 0, y: 0 }
       const trainingBoost = this.properties.training ? 1.4 : 1
       const barkBoost = this.data.barking ? 1.08 : 1
-      const baseScale = this.dogBaseScale || 1.64
+      const baseScale = this.dogBaseScale || 1.62
       const baseTurn = -0.08
       const baseLift = -0.03
       const autoSpin = Math.sin(elapsed * 0.72) * 0.08
@@ -467,30 +467,30 @@ Component({
         const eyeScale = this.data.barking ? 1.16 : 1
         this.eyes[0].position.y = 0.18 + eyeLift
         this.eyes[1].position.y = 0.18 + eyeLift
-        this.eyes[0].position.x = -0.36 + eyeOffset
-        this.eyes[1].position.x = 0.36 + eyeOffset
-        this.eyes[0].scale.set(0.96 * eyeScale, 1.16 * eyeScale, 0.72 * eyeScale)
-        this.eyes[1].scale.set(0.96 * eyeScale, 1.16 * eyeScale, 0.72 * eyeScale)
+        this.eyes[0].position.x = -0.4 + eyeOffset
+        this.eyes[1].position.x = 0.4 + eyeOffset
+        this.eyes[0].scale.set(0.92 * eyeScale, 1.08 * eyeScale, 0.66 * eyeScale)
+        this.eyes[1].scale.set(0.92 * eyeScale, 1.08 * eyeScale, 0.66 * eyeScale)
       }
 
       if (this.eyeHighlights && this.eyeHighlights.length === 2) {
         const shineOffset = clamp(target.y * 0.1, -0.04, 0.04)
         const shineLift = clamp(-target.x * 0.12, -0.04, 0.04)
-        this.eyeHighlights[0].position.x = -0.39 + shineOffset
-        this.eyeHighlights[1].position.x = 0.33 + shineOffset
-        this.eyeHighlights[0].position.y = 0.23 + shineLift
-        this.eyeHighlights[1].position.y = 0.23 + shineLift
+        this.eyeHighlights[0].position.x = -0.44 + shineOffset
+        this.eyeHighlights[1].position.x = 0.36 + shineOffset
+        this.eyeHighlights[0].position.y = 0.24 + shineLift
+        this.eyeHighlights[1].position.y = 0.24 + shineLift
       }
 
       if (this.ears && this.ears.length === 2) {
         const earWag = Math.sin(elapsed * 5.2) * (this.properties.training ? 0.22 : 0.12)
-        this.ears[0].rotation.z = -0.28 + earWag * 0.45
-        this.ears[1].rotation.z = 0.28 - earWag * 0.45
+        this.ears[0].rotation.z = -0.31 + earWag * 0.45
+        this.ears[1].rotation.z = 0.31 - earWag * 0.45
       }
 
       if (this.tongue) {
-        this.tongue.position.y = -0.48 + Math.sin(elapsed * 3.2) * (this.data.barking ? 0.045 : 0.018)
-        this.tongue.scale.y = this.data.barking ? 1.62 : 1.45
+        this.tongue.position.y = -0.56 + Math.sin(elapsed * 3.2) * (this.data.barking ? 0.045 : 0.018)
+        this.tongue.scale.y = this.data.barking ? 1.72 : 1.55
       }
 
       if (this.data.barking) {
