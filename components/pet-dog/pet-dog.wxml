@@ -17,7 +17,7 @@
 
   <view class="dog-stage {{training ? 'dog-stage-training' : ''}}" hover-class="dog-hover" bindtap="togglePanel" bindtouchstart="startDrag" catchtouchmove="moveDog" bindtouchend="endDrag">
     <view class="dog-shadow"></view>
-    <view class="dog-3d {{lookClass}} {{dogFocused ? 'dog-focused' : ''}}">
+    <view class="dog-3d {{useThree ? '' : lookClass}} {{dogFocused ? 'dog-focused' : ''}}">
       <view class="dog-aura"></view>
       <canvas wx:if="{{useThree}}" id="petDogCanvas" class="dog-canvas" type="webgl" disable-scroll="true"></canvas>
       <block wx:else>

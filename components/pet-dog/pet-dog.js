@@ -331,7 +331,7 @@ Component({
       foreheadPatch.rotation.z = -0.12
       group.add(foreheadPatch)
 
-      const muzzleBase = addSphere(0.58, cream, [1.36, 0.78, 0.46], [0, -0.39, 0.96])
+      const muzzleBase = addSphere(0.58, cream, [1.44, 0.8, 0.46], [0, -0.39, 0.96])
       addOutline(muzzleBase, 1.055)
       this.muzzle = muzzleBase
 
@@ -339,28 +339,32 @@ Component({
       const rightCheek = addSphere(0.28, cream, [0.92, 0.72, 0.3], [0.28, -0.38, 1.08])
       this.cheeks = [leftCheek, rightCheek]
 
-      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.145, 24, 16), dark)
-      nose.scale.set(1.12, 0.8, 0.7)
-      nose.position.set(0, -0.26, 1.34)
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.155, 24, 16), dark)
+      nose.scale.set(1.16, 0.82, 0.7)
+      nose.position.set(0, -0.25, 1.34)
       group.add(nose)
       this.nose = nose
 
-      const mouthLeft = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.022, 8, 24, Math.PI), dark)
-      mouthLeft.position.set(-0.1, -0.44, 1.26)
+      const mouthBridge = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.16, 0.018), dark)
+      mouthBridge.position.set(0, -0.36, 1.3)
+      group.add(mouthBridge)
+
+      const mouthLeft = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.022, 8, 24, Math.PI), dark)
+      mouthLeft.position.set(-0.095, -0.47, 1.26)
       mouthLeft.rotation.x = Math.PI / 2
       mouthLeft.rotation.z = Math.PI * 0.96
       group.add(mouthLeft)
 
-      const mouthRight = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.022, 8, 24, Math.PI), dark)
-      mouthRight.position.set(0.1, -0.44, 1.26)
+      const mouthRight = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.022, 8, 24, Math.PI), dark)
+      mouthRight.position.set(0.095, -0.47, 1.26)
       mouthRight.rotation.x = Math.PI / 2
       mouthRight.rotation.z = Math.PI * 1.04
       group.add(mouthRight)
       this.mouth = [mouthLeft, mouthRight]
 
-      const tongueMesh = new THREE.Mesh(new THREE.SphereGeometry(0.115, 22, 16), tongue)
-      tongueMesh.scale.set(0.82, 1.62, 0.58)
-      tongueMesh.position.set(0, -0.58, 1.18)
+      const tongueMesh = new THREE.Mesh(new THREE.SphereGeometry(0.105, 22, 16), tongue)
+      tongueMesh.scale.set(0.78, 1.5, 0.58)
+      tongueMesh.position.set(0, -0.59, 1.18)
       group.add(tongueMesh)
       this.tongue = tongueMesh
 
@@ -369,26 +373,26 @@ Component({
         transparent: true,
         opacity: 0.46
       }))
-      tongueLine.position.set(0, -0.6, 1.26)
+      tongueLine.position.set(0, -0.61, 1.26)
       group.add(tongueLine)
 
-      const eyeGeo = new THREE.SphereGeometry(0.135, 24, 18)
+      const eyeGeo = new THREE.SphereGeometry(0.15, 26, 18)
       const eyeLeft = new THREE.Mesh(eyeGeo, eyeMaterial)
-      eyeLeft.scale.set(0.86, 1.12, 0.64)
-      eyeLeft.position.set(-0.36, 0.19, 1.12)
+      eyeLeft.scale.set(0.9, 1.08, 0.64)
+      eyeLeft.position.set(-0.39, 0.2, 1.14)
       group.add(eyeLeft)
       const eyeRight = new THREE.Mesh(eyeGeo, eyeMaterial)
-      eyeRight.scale.set(0.86, 1.12, 0.64)
-      eyeRight.position.set(0.36, 0.19, 1.12)
+      eyeRight.scale.set(0.9, 1.08, 0.64)
+      eyeRight.position.set(0.39, 0.2, 1.14)
       group.add(eyeRight)
       this.eyes = [eyeLeft, eyeRight]
 
-      const eyeHighlightGeo = new THREE.SphereGeometry(0.034, 10, 8)
+      const eyeHighlightGeo = new THREE.SphereGeometry(0.04, 10, 8)
       const eyeLeftHighlight = new THREE.Mesh(eyeHighlightGeo, highlight)
-      eyeLeftHighlight.position.set(-0.39, 0.25, 1.22)
+      eyeLeftHighlight.position.set(-0.43, 0.26, 1.24)
       group.add(eyeLeftHighlight)
       const eyeRightHighlight = new THREE.Mesh(eyeHighlightGeo, highlight)
-      eyeRightHighlight.position.set(0.33, 0.25, 1.22)
+      eyeRightHighlight.position.set(0.35, 0.26, 1.24)
       group.add(eyeRightHighlight)
       this.eyeHighlights = [eyeLeftHighlight, eyeRightHighlight]
 
@@ -442,7 +446,7 @@ Component({
       const baseScale = this.dogBaseScale || 1.62
       const baseTurn = -0.05
       const baseLift = -0.025
-      const autoSpin = Math.sin(elapsed * 0.72) * 0.06
+      const autoSpin = this.data.dogFocused ? 0 : Math.sin(elapsed * 0.72) * 0.035
 
       if (this.dogRoot) {
         this.dogRoot.rotation.y += (baseTurn + target.y + autoSpin - this.dogRoot.rotation.y) * 0.18
@@ -463,24 +467,24 @@ Component({
       }
 
       if (this.eyes && this.eyes.length === 2) {
-        const eyeOffset = clamp(gaze.x * 0.08, -0.08, 0.08)
-        const eyeLift = clamp(gaze.y * 0.06, -0.06, 0.06)
+        const eyeOffset = clamp(gaze.x * 0.13, -0.13, 0.13)
+        const eyeLift = clamp(gaze.y * 0.095, -0.095, 0.095)
         const eyeScale = this.data.barking ? 1.16 : 1
-        this.eyes[0].position.y = 0.19 + eyeLift
-        this.eyes[1].position.y = 0.19 + eyeLift
-        this.eyes[0].position.x = -0.36 + eyeOffset
-        this.eyes[1].position.x = 0.36 + eyeOffset
-        this.eyes[0].scale.set(0.86 * eyeScale, 1.12 * eyeScale, 0.64 * eyeScale)
-        this.eyes[1].scale.set(0.86 * eyeScale, 1.12 * eyeScale, 0.64 * eyeScale)
+        this.eyes[0].position.y = 0.2 + eyeLift
+        this.eyes[1].position.y = 0.2 + eyeLift
+        this.eyes[0].position.x = -0.39 + eyeOffset
+        this.eyes[1].position.x = 0.39 + eyeOffset
+        this.eyes[0].scale.set(0.9 * eyeScale, 1.08 * eyeScale, 0.64 * eyeScale)
+        this.eyes[1].scale.set(0.9 * eyeScale, 1.08 * eyeScale, 0.64 * eyeScale)
       }
 
       if (this.eyeHighlights && this.eyeHighlights.length === 2) {
-        const shineOffset = clamp(gaze.x * 0.055, -0.055, 0.055)
-        const shineLift = clamp(gaze.y * 0.045, -0.045, 0.045)
-        this.eyeHighlights[0].position.x = -0.39 + shineOffset
-        this.eyeHighlights[1].position.x = 0.33 + shineOffset
-        this.eyeHighlights[0].position.y = 0.25 + shineLift
-        this.eyeHighlights[1].position.y = 0.25 + shineLift
+        const shineOffset = clamp(gaze.x * 0.09, -0.09, 0.09)
+        const shineLift = clamp(gaze.y * 0.065, -0.065, 0.065)
+        this.eyeHighlights[0].position.x = -0.43 + shineOffset
+        this.eyeHighlights[1].position.x = 0.35 + shineOffset
+        this.eyeHighlights[0].position.y = 0.26 + shineLift
+        this.eyeHighlights[1].position.y = 0.26 + shineLift
       }
 
       if (this.ears && this.ears.length === 2) {
@@ -723,12 +727,12 @@ Component({
       }
 
       this.lookRotation = {
-        x: clamp((-dy / 180) * 0.22, -0.22, 0.22),
-        y: clamp((dx / 180) * 0.28, -0.28, 0.28)
+        x: clamp((dy / 180) * 0.22, -0.22, 0.22),
+        y: clamp((dx / 180) * 0.32, -0.32, 0.32)
       }
       this.gazeVector = {
-        x: clamp(dx / 140, -1, 1),
-        y: clamp(-dy / 140, -1, 1)
+        x: clamp(dx / 120, -1, 1),
+        y: clamp(-dy / 120, -1, 1)
       }
 
       this.setData({
