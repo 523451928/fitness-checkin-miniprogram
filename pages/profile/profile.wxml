@@ -1,0 +1,67 @@
+<view class="page profile-page" bindtouchstart="notifyPetLook" bindtouchmove="notifyPetLook">
+  <view class="profile-head">
+    <view>
+      <text class="profile-title">我的训练</text>
+      <text class="profile-subtitle">用可持续的节奏完成每周目标</text>
+    </view>
+    <view class="avatar-mark">
+      <text>FIT</text>
+    </view>
+  </view>
+
+  <view class="goal-panel panel">
+    <view class="goal-head">
+      <view>
+        <text class="section-title">每周目标</text>
+        <text class="goal-copy">当前设定为每周 {{goal}} 次</text>
+      </view>
+      <text class="goal-number">{{stats.weekCount}}/{{goal}}</text>
+    </view>
+    <slider min="1" max="7" step="1" value="{{goal}}" activeColor="#0f8f72" backgroundColor="#d9e4ee" block-size="22" bindchange="onGoalChange" />
+    <view class="goal-scale">
+      <text>1次</text>
+      <text>7次</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">数据概览</text>
+    <view class="overview-grid">
+      <view class="overview-card panel">
+        <text class="overview-value">{{stats.streak}}</text>
+        <text class="overview-label">连续打卡</text>
+      </view>
+      <view class="overview-card panel">
+        <text class="overview-value">{{stats.monthCount}}</text>
+        <text class="overview-label">近30天</text>
+      </view>
+      <view class="overview-card panel">
+        <text class="overview-value">{{stats.totalMinutes}}</text>
+        <text class="overview-label">累计分钟</text>
+      </view>
+      <view class="overview-card panel">
+        <text class="overview-value">{{stats.totalCalories}}</text>
+        <text class="overview-label">累计千卡</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">成就</text>
+    <view class="achievement-list">
+      <view class="achievement panel {{item.done ? 'achievement-done' : ''}}" wx:for="{{achievements}}" wx:key="title">
+        <view>
+          <text class="achievement-title">{{item.title}}</text>
+          <text class="achievement-desc">{{item.desc}}</text>
+        </view>
+        <text class="achievement-status">{{item.done ? '已达成' : '进行中'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section actions">
+    <button class="ghost-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="100" bindtap="copyData">导出记录</button>
+    <button class="danger-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="100" bindtap="resetData">重置数据</button>
+  </view>
+  <pet-dog />
+</view>

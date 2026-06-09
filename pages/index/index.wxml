@@ -1,0 +1,88 @@
+<view class="page index-page" bindtouchstart="notifyPetLook" bindtouchmove="notifyPetLook">
+  <view class="hero">
+    <view>
+      <text class="hero-kicker">TODAY</text>
+      <text class="hero-title">{{heroTitle}}</text>
+      <text class="hero-copy">{{heroCopy}}</text>
+    </view>
+    <view class="hero-mark">
+      <view class="pulse"></view>
+      <text class="hero-number">{{stats.streak}}</text>
+      <text class="hero-label">连续天数</text>
+    </view>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stat panel">
+      <text class="stat-value">{{stats.weekCount}}/{{goal}}</text>
+      <text class="stat-label">本周目标</text>
+    </view>
+    <view class="stat panel">
+      <text class="stat-value">{{stats.monthCount}}</text>
+      <text class="stat-label">近30天</text>
+    </view>
+    <view class="stat panel">
+      <text class="stat-value">{{stats.totalMinutes}}</text>
+      <text class="stat-label">累计分钟</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">本周节奏</text>
+    <view class="week-panel panel">
+      <view class="week-day {{item.done ? 'week-day-done' : ''}} {{item.today ? 'week-day-today' : ''}}" wx:for="{{weekDays}}" wx:key="date">
+        <text class="week-name">{{item.name}}</text>
+        <text class="week-dot"></text>
+        <text class="week-date">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">选择训练</text>
+    <view class="type-grid">
+      <view class="type-card panel {{activeTypeIndex === index ? 'type-card-active' : ''}}" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" wx:for="{{workoutTypes}}" wx:key="name" data-index="{{index}}" bindtap="chooseType">
+        <text class="type-name">{{item.name}}</text>
+        <text class="type-meta">{{item.defaultDuration}}分钟 · {{item.defaultCalories}}千卡</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">训练数据</text>
+    <view class="form-panel panel">
+      <view class="field-row">
+        <view>
+          <text class="field-label">时长</text>
+          <text class="field-help">建议保持真实记录</text>
+        </view>
+        <view class="number-stepper">
+          <button class="step-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" data-field="duration" data-step="-5" bindtap="changeNumber">-</button>
+          <input class="number-input" type="number" value="{{duration}}" data-field="duration" bindinput="onNumberInput" />
+          <button class="step-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" data-field="duration" data-step="5" bindtap="changeNumber">+</button>
+        </view>
+      </view>
+      <slider min="5" max="180" step="5" value="{{duration}}" activeColor="#0f8f72" backgroundColor="#d9e4ee" block-size="20" bindchange="onDurationSlide" />
+
+      <view class="field-row calories-row">
+        <view>
+          <text class="field-label">消耗</text>
+          <text class="field-help">单位：千卡</text>
+        </view>
+        <input class="calorie-input" type="number" value="{{calories}}" data-field="calories" bindinput="onNumberInput" />
+      </view>
+
+      <view class="intensity-row">
+        <text class="field-label">强度</text>
+        <view class="segmented">
+          <view class="segment {{intensityIndex === index ? 'segment-active' : ''}}" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" wx:for="{{intensities}}" wx:key="*this" data-index="{{index}}" bindtap="chooseIntensity">{{item}}</view>
+        </view>
+      </view>
+
+      <textarea class="note-input" value="{{note}}" maxlength="80" placeholder="记录状态、动作或体感" bindinput="onNoteInput"></textarea>
+    </view>
+  </view>
+
+  <button class="primary-button submit-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="120" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitCheckin">{{submitText}}</button>
+  <pet-dog />
+</view>

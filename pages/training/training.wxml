@@ -1,0 +1,54 @@
+<view class="page training-page" bindtouchstart="notifyPetLook" bindtouchmove="notifyPetLook">
+  <view class="training-hero panel">
+    <view>
+      <text class="training-title">训练计时</text>
+      <text class="training-subtitle">专注每一组动作和休息节奏</text>
+    </view>
+    <view class="training-status">{{timerStatusText}}</view>
+  </view>
+
+  <view class="section">
+    <view class="timer-panel panel">
+      <view class="timer-topline">
+        <text class="timer-topline-label">当前目标</text>
+        <text class="timer-topline-value">{{timerPresetLabel}}</text>
+      </view>
+      <view class="clock-wrap">
+        <view class="clock-face {{timerStatus === 'running' ? 'clock-face-running' : ''}}">
+          <view class="clock-ring">
+            <view class="clock-minute clock-minute-1"></view>
+            <view class="clock-minute clock-minute-2"></view>
+            <view class="clock-minute clock-minute-4"></view>
+            <view class="clock-minute clock-minute-5"></view>
+            <view class="clock-tick clock-tick-12"><text>12</text></view>
+            <view class="clock-tick clock-tick-3"><text>3</text></view>
+            <view class="clock-tick clock-tick-6"><text>6</text></view>
+            <view class="clock-tick clock-tick-9"><text>9</text></view>
+            <view class="clock-hand" style="transform: rotate({{clockHandDeg}}deg);"></view>
+            <view class="clock-hand-shadow" style="transform: rotate({{clockHandDeg}}deg);"></view>
+            <view class="clock-center"></view>
+            <view class="clock-inner">
+              <text class="timer-display">{{timerDisplay}}</text>
+              <text class="timer-caption">剩余时间</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="timer-progress">
+        <view class="timer-progress-bar" style="width: {{timerProgress}}%;"></view>
+      </view>
+
+      <view class="timer-presets">
+        <view class="timer-preset {{timerPresetSeconds === item.seconds ? 'timer-preset-active' : ''}}" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" wx:for="{{timerPresets}}" wx:key="seconds" data-seconds="{{item.seconds}}" bindtap="chooseTimerPreset">{{item.label}}</view>
+      </view>
+
+      <view class="timer-actions">
+        <view class="timer-button timer-button-secondary" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" bindtap="resetTimer">重置</view>
+        <view class="timer-button timer-button-primary" hover-class="button-hover" hover-start-time="0" hover-stay-time="100" wx:if="{{timerStatus !== 'running'}}" bindtap="startTimer">开始</view>
+        <view class="timer-button timer-button-dark" hover-class="button-hover" hover-start-time="0" hover-stay-time="100" wx:else bindtap="pauseTimer">暂停</view>
+      </view>
+    </view>
+  </view>
+  <pet-dog training="{{timerStatus === 'running'}}" />
+</view>

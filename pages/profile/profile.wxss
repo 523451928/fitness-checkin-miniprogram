@@ -1,0 +1,145 @@
+.profile-page {
+  background: #f4f7fb;
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  min-height: 164rpx;
+}
+
+.profile-title {
+  display: block;
+  color: #172033;
+  font-size: 50rpx;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.profile-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  color: #7a8494;
+  font-size: 26rpx;
+}
+
+.avatar-mark {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: #0b1220;
+  color: #ffffff;
+  text-align: center;
+}
+
+.avatar-mark text {
+  font-size: 28rpx;
+  font-weight: 800;
+  line-height: 112rpx;
+}
+
+.goal-panel {
+  padding: 28rpx;
+}
+
+.goal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.goal-copy {
+  display: block;
+  margin-top: -6rpx;
+  color: #7a8494;
+  font-size: 25rpx;
+}
+
+.goal-number {
+  flex: 0 0 auto;
+  color: #0f8f72;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.goal-scale {
+  display: flex;
+  justify-content: space-between;
+  color: #8792a2;
+  font-size: 23rpx;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.overview-card {
+  min-height: 142rpx;
+  padding: 26rpx;
+}
+
+.overview-value {
+  display: block;
+  color: #172033;
+  font-size: 40rpx;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.overview-label {
+  display: block;
+  margin-top: 16rpx;
+  color: #7a8494;
+  font-size: 24rpx;
+}
+
+.achievement-list {
+  display: grid;
+  gap: 16rpx;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  min-height: 118rpx;
+  padding: 24rpx;
+}
+
+.achievement-done {
+  border-color: rgba(15, 143, 114, 0.5);
+  background: #ecfbf6;
+}
+
+.achievement-title {
+  display: block;
+  color: #172033;
+  font-size: 29rpx;
+  font-weight: 800;
+}
+
+.achievement-desc {
+  display: block;
+  margin-top: 10rpx;
+  color: #7a8494;
+  font-size: 24rpx;
+}
+
+.achievement-status {
+  flex: 0 0 auto;
+  color: #0f8f72;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}

@@ -1,0 +1,80 @@
+<view class="page history-page" bindtouchstart="notifyPetLook" bindtouchmove="notifyPetLook">
+  <view class="summary-panel panel">
+    <view>
+      <text class="summary-title">训练记录</text>
+      <text class="summary-copy">累计 {{stats.totalMinutes}} 分钟，消耗 {{stats.totalCalories}} 千卡</text>
+    </view>
+    <view class="summary-badge">
+      <text>{{records.length}}</text>
+      <text>次</text>
+    </view>
+  </view>
+
+  <view class="calendar-section section">
+    <view class="calendar-panel panel">
+      <view class="calendar-head">
+        <view class="calendar-copy">
+          <text class="calendar-heading">日历打卡</text>
+          <text class="calendar-subtitle">绿色日期为已训练</text>
+        </view>
+        <view class="calendar-nav">
+          <button class="calendar-nav-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" data-step="-1" bindtap="changeMonth">
+            <view class="calendar-arrow calendar-arrow-left"></view>
+          </button>
+          <picker class="calendar-picker" mode="date" fields="month" value="{{calendarPickerValue}}" start="2020-01" end="2035-12" bindchange="chooseCalendarMonth">
+            <view class="calendar-title" hover-class="button-hover" hover-start-time="0" hover-stay-time="80">
+              <text>{{calendarTitle}}</text>
+              <text class="calendar-title-caret"></text>
+            </view>
+          </picker>
+          <button class="calendar-nav-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" data-step="1" bindtap="changeMonth">
+            <view class="calendar-arrow calendar-arrow-right"></view>
+          </button>
+        </view>
+      </view>
+      <view class="calendar-weekdays">
+        <text wx:for="{{calendarWeekdays}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="calendar-grid">
+        <view class="calendar-cell {{item.className}}" wx:for="{{calendarCells}}" wx:key="date">
+          <text class="calendar-day">{{item.day}}</text>
+          <text class="calendar-status" wx:if="{{item.done}}">已练</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="filter-row">
+    <view class="filter-chip {{activeFilter === item ? 'filter-chip-active' : ''}}" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" wx:for="{{filters}}" wx:key="*this" data-value="{{item}}" bindtap="changeFilter">{{item}}</view>
+  </view>
+
+  <view class="empty panel" wx:if="{{filteredRecords.length === 0}}">
+    <text>暂无记录，完成一次训练后会显示在这里</text>
+  </view>
+
+  <view class="record-list" wx:else>
+    <view class="record-card panel" wx:for="{{filteredRecords}}" wx:key="id">
+      <view class="record-head">
+        <view>
+          <text class="record-date">{{item.dateLabel}}</text>
+          <text class="record-type">{{item.type}} · {{item.intensity}}</text>
+        </view>
+        <button class="delete-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" data-id="{{item.id}}" bindtap="deleteOne">删除</button>
+      </view>
+      <view class="record-metrics">
+        <view>
+          <text class="metric-value">{{item.duration}}</text>
+          <text class="metric-label">分钟</text>
+        </view>
+        <view>
+          <text class="metric-value">{{item.calories}}</text>
+          <text class="metric-label">千卡</text>
+        </view>
+      </view>
+      <text class="record-note" wx:if="{{item.note}}">{{item.note}}</text>
+    </view>
+  </view>
+
+  <button class="danger-button clear-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="100" wx:if="{{records.length > 0}}" bindtap="clearRecords">清空全部记录</button>
+  <pet-dog />
+</view>

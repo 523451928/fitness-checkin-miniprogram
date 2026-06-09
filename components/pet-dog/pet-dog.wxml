@@ -1,0 +1,45 @@
+<view class="pet-dog" style="transform: translate({{x}}px, {{y}}px);">
+  <view class="pet-bubble {{panelOpen ? 'pet-bubble-show' : ''}}">
+    <text class="pet-message">{{message}}</text>
+    <view class="pet-stats">
+      <text>亲密值</text>
+      <view class="pet-bar">
+        <view class="pet-bar-fill" style="width: {{affection}}%;"></view>
+      </view>
+      <text>{{affection}}</text>
+    </view>
+    <view class="pet-actions">
+      <view class="pet-action" hover-class="pet-action-hover" data-action="feed" bindtap="handleAction">喂食</view>
+      <view class="pet-action" hover-class="pet-action-hover" data-action="play" bindtap="handleAction">玩耍</view>
+      <view class="pet-action" hover-class="pet-action-hover" data-action="rest" bindtap="handleAction">休息</view>
+    </view>
+  </view>
+
+  <view class="dog-stage {{training ? 'dog-stage-training' : ''}}" hover-class="dog-hover" bindtap="togglePanel" bindtouchstart="startDrag" catchtouchmove="moveDog" bindtouchend="endDrag">
+    <view class="dog-shadow"></view>
+    <view class="dog-3d {{lookClass}} {{dogFocused ? 'dog-focused' : ''}}">
+      <view class="dog-aura"></view>
+      <canvas wx:if="{{useThree}}" id="petDogCanvas" class="dog-canvas" type="webgl" disable-scroll="true"></canvas>
+      <block wx:else>
+        <view class="dog-css-model {{moodClass}} {{jumping ? 'dog-jump' : ''}} {{training ? 'dog-training' : ''}}">
+          <view class="dog-css-head-back"></view>
+          <view class="dog-css-ear dog-css-ear-left"></view>
+          <view class="dog-css-ear dog-css-ear-right"></view>
+          <view class="dog-css-head">
+            <view class="dog-css-forehead"></view>
+            <view class="dog-css-eye dog-css-eye-left"></view>
+            <view class="dog-css-eye dog-css-eye-right"></view>
+            <view class="dog-css-muzzle">
+              <view class="dog-css-nose"></view>
+              <view class="dog-css-mouth"></view>
+              <view class="dog-css-tongue"></view>
+            </view>
+          </view>
+        </view>
+      </block>
+      <text class="dog-bark dog-bark-one {{barking ? 'dog-bark-show' : ''}}">汪</text>
+      <text class="dog-bark dog-bark-two {{barking ? 'dog-bark-show' : ''}}">汪</text>
+    </view>
+    <view class="dog-status" wx:if="{{training}}">训练中</view>
+  </view>
+</view>
