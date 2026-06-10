@@ -362,19 +362,26 @@ Component({
       group.add(mouthRight)
       this.mouth = [mouthLeft, mouthRight]
 
-      const tongueMesh = new THREE.Mesh(new THREE.SphereGeometry(0.105, 22, 16), tongue)
-      tongueMesh.scale.set(0.78, 1.5, 0.58)
-      tongueMesh.position.set(0, -0.59, 1.18)
+      const tongueMesh = new THREE.Mesh(new THREE.SphereGeometry(0.16, 28, 18), tongue)
+      tongueMesh.scale.set(0.7, 1.32, 0.26)
+      tongueMesh.position.set(0, -0.67, 1.38)
       group.add(tongueMesh)
       this.tongue = tongueMesh
 
-      const tongueLine = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.16, 0.012), new THREE.MeshBasicMaterial({
+      const tongueTop = new THREE.Mesh(new THREE.SphereGeometry(0.085, 18, 12), tongue)
+      tongueTop.scale.set(1.1, 0.58, 0.26)
+      tongueTop.position.set(0, -0.55, 1.39)
+      group.add(tongueTop)
+      this.tongueTop = tongueTop
+
+      const tongueLine = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.22, 0.014), new THREE.MeshBasicMaterial({
         color: 0xc95b69,
         transparent: true,
         opacity: 0.46
       }))
-      tongueLine.position.set(0, -0.61, 1.26)
+      tongueLine.position.set(0, -0.68, 1.43)
       group.add(tongueLine)
+      this.tongueLine = tongueLine
 
       const eyeGeo = new THREE.SphereGeometry(0.15, 26, 18)
       const eyeLeft = new THREE.Mesh(eyeGeo, eyeMaterial)
@@ -494,8 +501,18 @@ Component({
       }
 
       if (this.tongue) {
-        this.tongue.position.y = -0.56 + Math.sin(elapsed * 3.2) * (this.data.barking ? 0.045 : 0.018)
-        this.tongue.scale.y = this.data.barking ? 1.72 : 1.55
+        const tongueDrop = this.data.barking ? 0.07 : 0
+        const tonguePulse = Math.sin(elapsed * 4.2) * (this.data.barking ? 0.035 : 0.012)
+        this.tongue.position.y = -0.67 - tongueDrop + tonguePulse
+        this.tongue.scale.y = this.data.barking ? 1.5 : 1.32
+      }
+
+      if (this.tongueTop) {
+        this.tongueTop.position.y = this.data.barking ? -0.57 : -0.55
+      }
+
+      if (this.tongueLine) {
+        this.tongueLine.position.y = this.data.barking ? -0.75 : -0.68
       }
 
       if (this.data.barking) {
@@ -539,6 +556,8 @@ Component({
       this.nose = null
       this.mouth = null
       this.tongue = null
+      this.tongueTop = null
+      this.tongueLine = null
       this.cheeks = null
       this.dogBaseScale = null
       this.tail = null
@@ -638,17 +657,13 @@ Component({
       })
       this.tapFeedback()
       this.playBarkSound()
-      setTimeout(() => {
-        this.tapFeedback()
-        this.playBarkSound()
-      }, 170)
 
       this.barkTimer = setTimeout(() => {
         this.setData({
           barking: false
         })
         this.barkTimer = null
-      }, 620)
+      }, 820)
     },
 
     playBarkSound() {
@@ -659,6 +674,7 @@ Component({
       const audio = wx.createInnerAudioContext()
       audio.src = BARK_SOUND_SRC
       audio.obeyMuteSwitch = false
+      audio.volume = 1
       audio.onEnded(() => {
         audio.destroy && audio.destroy()
       })
