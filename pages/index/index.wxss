@@ -2,12 +2,49 @@
   background: linear-gradient(180deg, #0b1220 0, #0b1220 310rpx, #f4f7fb 310rpx);
 }
 
+.index-page.holiday-theme-spring,
+.index-page.holiday-theme-lantern {
+  background: linear-gradient(180deg, #8f1f1f 0, #8f1f1f 310rpx, #fff7ed 310rpx);
+}
+
+.index-page.holiday-theme-national {
+  background: linear-gradient(180deg, #921b28 0, #921b28 310rpx, #fff7ed 310rpx);
+}
+
+.index-page.holiday-theme-mid-autumn {
+  background: linear-gradient(180deg, #24365d 0, #24365d 310rpx, #f7f4ec 310rpx);
+}
+
+.index-page.holiday-theme-dragon-boat,
+.index-page.holiday-theme-qingming {
+  background: linear-gradient(180deg, #174f45 0, #174f45 310rpx, #eef8f2 310rpx);
+}
+
+.index-page.holiday-theme-new-year,
+.index-page.holiday-theme-labor {
+  background: linear-gradient(180deg, #563f7a 0, #563f7a 310rpx, #f6f3fb 310rpx);
+}
+
 .hero {
   display: flex;
   min-height: 244rpx;
   align-items: center;
   justify-content: space-between;
   gap: 24rpx;
+  color: #ffffff;
+}
+
+.hero.holiday-theme-spring,
+.hero.holiday-theme-lantern,
+.hero.holiday-theme-national {
+  color: #fff8e6;
+}
+
+.hero.holiday-theme-mid-autumn,
+.hero.holiday-theme-dragon-boat,
+.hero.holiday-theme-qingming,
+.hero.holiday-theme-new-year,
+.hero.holiday-theme-labor {
   color: #ffffff;
 }
 
@@ -137,6 +174,20 @@
 .week-day-today .week-date {
   color: #0f8f72;
   font-weight: 700;
+}
+
+.week-day-holiday .week-dot {
+  border-color: #d98c26;
+  background: #fff3d7;
+}
+
+.week-holiday {
+  display: block;
+  margin-top: 6rpx;
+  color: #b65f12;
+  font-size: 18rpx;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 .type-grid {

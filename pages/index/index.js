@@ -6,7 +6,9 @@ const {
   saveRecord,
   getWeekDates,
   getMonthLabel,
-  buildStats
+  buildStats,
+  getHolidayInfo,
+  buildDateMood
 } = require('../../utils/fitness')
 const { tapFeedback } = require('../../utils/feedback')
 const { emitPetLook } = require('../../utils/pet-events')
@@ -31,6 +33,8 @@ Page({
     note: '',
     heroTitle: '开始今天的训练',
     heroCopy: '保持稳定节奏，比一次爆发更重要',
+    heroKicker: 'TODAY',
+    todayMood: buildDateMood(),
     submitText: '完成打卡',
     submitting: false,
     goal: 4,
@@ -60,22 +64,30 @@ Page({
     const todayRecord = getTodayRecord()
     const goal = getGoal()
     const checkedDateSet = new Set(records.map((record) => record.date))
+    const todayMood = buildDateMood(stats.today, todayRecord)
 
-    const weekDays = getWeekDates().map((date, index) => ({
-      date,
-      name: weekdayNames[index],
-      label: getMonthLabel(date),
-      done: checkedDateSet.has(date),
-      today: date === stats.today
-    }))
+    const weekDays = getWeekDates().map((date, index) => {
+      const holiday = getHolidayInfo(date)
+
+      return {
+        date,
+        name: weekdayNames[index],
+        label: getMonthLabel(date),
+        holidayName: holiday ? holiday.shortName : '',
+        done: checkedDateSet.has(date),
+        today: date === stats.today
+      }
+    })
 
     const nextData = {
       stats,
       goal,
       weekDays,
       todayRecord,
-      heroTitle: todayRecord ? '今天已完成' : '开始今天的训练',
-      heroCopy: todayRecord ? `${todayRecord.type} · ${todayRecord.duration}分钟` : '保持稳定节奏，比一次爆发更重要',
+      todayMood,
+      heroKicker: todayMood.kicker,
+      heroTitle: todayRecord ? todayMood.doneTitle : todayMood.title,
+      heroCopy: todayRecord ? todayMood.doneCopy : todayMood.copy,
       submitText: todayRecord ? '更新今日打卡' : '完成打卡'
     }
 

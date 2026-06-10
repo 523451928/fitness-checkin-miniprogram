@@ -1,8 +1,9 @@
-<view class="page history-page" bindtouchstart="notifyPetLook" bindtouchmove="notifyPetLook">
-  <view class="summary-panel panel">
+<view class="page history-page {{activeCalendarMood.themeClass}}" bindtouchstart="notifyPetLook" bindtouchmove="notifyPetLook">
+  <view class="summary-panel panel {{activeCalendarMood.themeClass}}">
     <view>
       <text class="summary-title">训练记录</text>
-      <text class="summary-copy">累计 {{stats.totalMinutes}} 分钟，消耗 {{stats.totalCalories}} 千卡</text>
+      <text class="summary-copy">{{activeCalendarMood.title}}</text>
+      <text class="summary-footnote">累计 {{stats.totalMinutes}} 分钟，消耗 {{stats.totalCalories}} 千卡</text>
     </view>
     <view class="summary-badge">
       <text>{{records.length}}</text>
@@ -15,7 +16,7 @@
       <view class="calendar-head">
         <view class="calendar-copy">
           <text class="calendar-heading">日历打卡</text>
-          <text class="calendar-subtitle">绿色日期为已训练</text>
+          <text class="calendar-subtitle">{{activeCalendarMood.kicker}}</text>
         </view>
         <view class="calendar-nav">
           <button class="calendar-nav-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" data-step="-1" bindtap="changeMonth">
@@ -36,10 +37,15 @@
         <text wx:for="{{calendarWeekdays}}" wx:key="*this">{{item}}</text>
       </view>
       <view class="calendar-grid">
-        <view class="calendar-cell {{item.className}}" wx:for="{{calendarCells}}" wx:key="date">
+        <view class="calendar-cell {{item.className}}" wx:for="{{calendarCells}}" wx:key="date" data-date="{{item.date}}" bindtap="selectCalendarDate">
           <text class="calendar-day">{{item.day}}</text>
           <text class="calendar-status" wx:if="{{item.done}}">已练</text>
+          <text class="calendar-festival" wx:if="{{item.holidayName}}">{{item.holidayName}}</text>
         </view>
+      </view>
+      <view class="calendar-detail {{activeCalendarMood.themeClass}}">
+        <text class="calendar-detail-title">{{activeCalendarMood.holidayName ? activeCalendarMood.holidayName : activeCalendarMood.dateLabel}}</text>
+        <text class="calendar-detail-copy">{{activeCalendarMood.copy}}</text>
       </view>
     </view>
   </view>
@@ -57,6 +63,7 @@
       <view class="record-head">
         <view>
           <text class="record-date">{{item.dateLabel}}</text>
+          <text class="record-holiday" wx:if="{{item.holidayName}}">{{item.holidayName}}</text>
           <text class="record-type">{{item.type}} · {{item.intensity}}</text>
         </view>
         <button class="delete-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" data-id="{{item.id}}" bindtap="deleteOne">删除</button>

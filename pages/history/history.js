@@ -6,7 +6,9 @@ const {
   getMonthLabel,
   buildStats,
   buildMonthCalendar,
-  shiftMonth
+  shiftMonth,
+  getHolidayInfo,
+  buildDateMood
 } = require('../../utils/fitness')
 const { tapFeedback } = require('../../utils/feedback')
 const { emitPetLook } = require('../../utils/pet-events')
@@ -19,6 +21,8 @@ Page({
     activeFilter: '全部',
     stats: buildStats([]),
     calendarAnchor: formatDate(),
+    activeCalendarDate: formatDate(),
+    activeCalendarMood: buildDateMood(formatDate()),
     calendarTitle: '',
     calendarPickerValue: formatDate().slice(0, 7),
     calendarWeekdays: ['一', '二', '三', '四', '五', '六', '日'],
@@ -43,15 +47,23 @@ Page({
   refreshList() {
     const records = getRecords().map((record) => ({
       ...record,
-      dateLabel: getMonthLabel(record.date)
+      dateLabel: getMonthLabel(record.date),
+      holidayName: (() => {
+        const holiday = getHolidayInfo(record.date)
+        return holiday ? holiday.shortName : ''
+      })()
     }))
 
-    const calendar = buildMonthCalendar(this.data.calendarAnchor, records)
+    const activeCalendarDate = this.data.activeCalendarDate || formatDate()
+    const activeRecord = records.find((record) => record.date === activeCalendarDate)
+    const calendar = buildMonthCalendar(this.data.calendarAnchor, records, activeCalendarDate)
 
     this.setData({
       records,
       stats: buildStats(records),
       filteredRecords: this.filterRecords(records, this.data.activeFilter),
+      activeCalendarDate,
+      activeCalendarMood: buildDateMood(activeCalendarDate, activeRecord),
       calendarTitle: calendar.title,
       calendarPickerValue: this.data.calendarAnchor.slice(0, 7),
       calendarCells: calendar.cells
@@ -79,10 +91,13 @@ Page({
     const step = Number(event.currentTarget.dataset.step)
     const anchor = new Date(`${this.data.calendarAnchor}T00:00:00`)
     const nextAnchor = formatDate(shiftMonth(anchor, step))
-    const calendar = buildMonthCalendar(nextAnchor, this.data.records)
+    const activeRecord = this.data.records.find((record) => record.date === nextAnchor)
+    const calendar = buildMonthCalendar(nextAnchor, this.data.records, nextAnchor)
 
     this.setData({
       calendarAnchor: nextAnchor,
+      activeCalendarDate: nextAnchor,
+      activeCalendarMood: buildDateMood(nextAnchor, activeRecord),
       calendarTitle: calendar.title,
       calendarPickerValue: nextAnchor.slice(0, 7),
       calendarCells: calendar.cells
@@ -93,12 +108,28 @@ Page({
     tapFeedback()
     const monthValue = event.detail.value
     const nextAnchor = `${monthValue}-01`
-    const calendar = buildMonthCalendar(nextAnchor, this.data.records)
+    const activeRecord = this.data.records.find((record) => record.date === nextAnchor)
+    const calendar = buildMonthCalendar(nextAnchor, this.data.records, nextAnchor)
 
     this.setData({
       calendarAnchor: nextAnchor,
+      activeCalendarDate: nextAnchor,
+      activeCalendarMood: buildDateMood(nextAnchor, activeRecord),
       calendarTitle: calendar.title,
       calendarPickerValue: monthValue,
+      calendarCells: calendar.cells
+    })
+  },
+
+  selectCalendarDate(event) {
+    tapFeedback()
+    const date = event.currentTarget.dataset.date
+    const activeRecord = this.data.records.find((record) => record.date === date)
+    const calendar = buildMonthCalendar(this.data.calendarAnchor, this.data.records, date)
+
+    this.setData({
+      activeCalendarDate: date,
+      activeCalendarMood: buildDateMood(date, activeRecord),
       calendarCells: calendar.cells
     })
   },

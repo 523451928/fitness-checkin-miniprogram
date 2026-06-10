@@ -1,7 +1,7 @@
-<view class="page index-page" bindtouchstart="notifyPetLook" bindtouchmove="notifyPetLook">
-  <view class="hero">
+<view class="page index-page {{todayMood.themeClass}}" bindtouchstart="notifyPetLook" bindtouchmove="notifyPetLook">
+  <view class="hero {{todayMood.themeClass}}">
     <view>
-      <text class="hero-kicker">TODAY</text>
+      <text class="hero-kicker">{{heroKicker}}</text>
       <text class="hero-title">{{heroTitle}}</text>
       <text class="hero-copy">{{heroCopy}}</text>
     </view>
@@ -30,10 +30,11 @@
   <view class="section">
     <text class="section-title">本周节奏</text>
     <view class="week-panel panel">
-      <view class="week-day {{item.done ? 'week-day-done' : ''}} {{item.today ? 'week-day-today' : ''}}" wx:for="{{weekDays}}" wx:key="date">
+      <view class="week-day {{item.done ? 'week-day-done' : ''}} {{item.today ? 'week-day-today' : ''}} {{item.holidayName ? 'week-day-holiday' : ''}}" wx:for="{{weekDays}}" wx:key="date">
         <text class="week-name">{{item.name}}</text>
         <text class="week-dot"></text>
         <text class="week-date">{{item.label}}</text>
+        <text class="week-holiday" wx:if="{{item.holidayName}}">{{item.holidayName}}</text>
       </view>
     </view>
   </view>
