@@ -1,0 +1,339 @@
+.workout-manage-page {
+  background: #f4f7fb;
+}
+
+.manage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  min-height: 140rpx;
+}
+
+.manage-title {
+  display: block;
+  color: #172033;
+  font-size: 46rpx;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.manage-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  color: #7a8494;
+  font-size: 25rpx;
+}
+
+.mini-button {
+  flex: 0 0 auto;
+  width: 112rpx;
+  height: 64rpx;
+  border-radius: 12rpx;
+  color: #ffffff;
+  background: #0f8f72;
+  font-size: 26rpx;
+  font-weight: 800;
+  line-height: 64rpx;
+}
+
+.mini-button::after {
+  border: 0;
+}
+
+.workout-list {
+  display: grid;
+  gap: 16rpx;
+}
+
+.workout-card {
+  padding: 24rpx;
+}
+
+.workout-card-active {
+  border-color: rgba(15, 143, 114, 0.72);
+  background: #f0fbf7;
+}
+
+.workout-main {
+  min-width: 0;
+}
+
+.workout-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-wrap: wrap;
+}
+
+.workout-name {
+  color: #172033;
+  font-size: 31rpx;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.workout-state,
+.workout-tag {
+  flex: 0 0 auto;
+  padding: 4rpx 10rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.workout-state-on {
+  color: #0f8f72;
+  background: #dff8ef;
+}
+
+.workout-state-off {
+  color: #8a5d00;
+  background: #fff1d8;
+}
+
+.workout-tag {
+  color: #5f6b7c;
+  background: #eef3f8;
+}
+
+.workout-meta {
+  display: block;
+  margin-top: 12rpx;
+  color: #7a8494;
+  font-size: 23rpx;
+}
+
+.workout-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10rpx;
+  margin-top: 20rpx;
+}
+
+.sort-button,
+.action-button {
+  min-width: 0;
+  height: 62rpx;
+  border-radius: 12rpx;
+  color: #172033;
+  background: #eef3f8;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 62rpx;
+  text-align: center;
+}
+
+.sort-button {
+  color: #0f5f80;
+  background: #e7f4fb;
+}
+
+.sort-button-disabled {
+  color: #a7b0bd;
+  background: #f1f4f7;
+}
+
+.action-button-danger {
+  color: #c0392b;
+  background: #fff1ee;
+}
+
+.editor-panel {
+  padding: 28rpx;
+}
+
+.editor-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 18rpx;
+}
+
+.editor-title {
+  display: block;
+  color: #172033;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.editor-copy {
+  display: block;
+  margin-top: 8rpx;
+  color: #7a8494;
+  font-size: 23rpx;
+  line-height: 1.4;
+}
+
+.editor-switch {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex: 0 0 auto;
+  color: #596579;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.editor-field {
+  margin-top: 18rpx;
+}
+
+.editor-label {
+  display: block;
+  color: #172033;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.editor-input {
+  width: 100%;
+  height: 76rpx;
+  margin-top: 12rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid #dbe5ef;
+  border-radius: 12rpx;
+  background: #f7fafc;
+  color: #172033;
+  font-size: 28rpx;
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.editor-number {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 12rpx;
+  padding: 0 18rpx;
+  border: 1rpx solid #dbe5ef;
+  border-radius: 12rpx;
+  background: #f7fafc;
+  min-height: 76rpx;
+}
+
+.editor-number-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 74rpx;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #172033;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.editor-unit {
+  flex: 0 0 auto;
+  color: #7a8494;
+  font-size: 23rpx;
+}
+
+.editor-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.editor-save-full {
+  grid-column: span 2;
+}
+
+.workout-manage-page.theme-kobe {
+  background-color: #12071f;
+  background-image: linear-gradient(180deg, rgba(18, 7, 31, 0.08) 0, rgba(18, 7, 31, 0.52) 430rpx, #fbf4df 900rpx), url("/assets/theme/theme-kobe.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.workout-manage-page.theme-lol {
+  background-color: #061628;
+  background-image: linear-gradient(180deg, rgba(6, 22, 40, 0.08) 0, rgba(6, 22, 40, 0.56) 430rpx, #f6f1e4 900rpx), url("/assets/theme/theme-lol.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.workout-manage-page.theme-ios26 {
+  background-color: #f7fbff;
+  background-image: linear-gradient(180deg, rgba(247, 251, 255, 0.08) 0, rgba(247, 251, 255, 0.5) 430rpx, #f7fbff 940rpx), url("/assets/theme/theme-ios26.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.workout-manage-page.theme-nba {
+  background-color: #071426;
+  background-image: linear-gradient(180deg, rgba(7, 20, 38, 0.08) 0, rgba(7, 20, 38, 0.58) 430rpx, #f5f7fc 900rpx), url("/assets/theme/theme-nba.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.workout-manage-page.theme-kobe .manage-title,
+.workout-manage-page.theme-kobe .workout-name,
+.workout-manage-page.theme-kobe .editor-title {
+  color: #2b145f;
+}
+
+.workout-manage-page.theme-lol .manage-title,
+.workout-manage-page.theme-lol .workout-name,
+.workout-manage-page.theme-lol .editor-title {
+  color: #071a2f;
+}
+
+.workout-manage-page.theme-ios26 .manage-title,
+.workout-manage-page.theme-ios26 .workout-name,
+.workout-manage-page.theme-ios26 .editor-title {
+  color: #111827;
+}
+
+.workout-manage-page.theme-nba .manage-title,
+.workout-manage-page.theme-nba .workout-name,
+.workout-manage-page.theme-nba .editor-title {
+  color: #17408b;
+}
+
+.workout-manage-page.theme-kobe .mini-button,
+.workout-manage-page.theme-kobe .workout-card-active .sort-button {
+  background: #2b145f;
+  color: #f5b301;
+}
+
+.workout-manage-page.theme-lol .mini-button,
+.workout-manage-page.theme-lol .workout-card-active .sort-button {
+  background: #071a2f;
+  color: #d9b35d;
+}
+
+.workout-manage-page.theme-ios26 .mini-button,
+.workout-manage-page.theme-ios26 .workout-card-active .sort-button {
+  background: #007aff;
+  color: #ffffff;
+}
+
+.workout-manage-page.theme-nba .mini-button,
+.workout-manage-page.theme-nba .workout-card-active .sort-button {
+  background: #17408b;
+  color: #ffffff;
+}
+
+.workout-manage-page.theme-ios26 .workout-card,
+.workout-manage-page.theme-ios26 .editor-panel,
+.workout-manage-page.theme-ios26 .editor-input,
+.workout-manage-page.theme-ios26 .editor-number,
+.workout-manage-page.theme-ios26 .sort-button,
+.workout-manage-page.theme-ios26 .action-button {
+  background: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(26rpx) saturate(1.55);
+  backdrop-filter: blur(26rpx) saturate(1.55);
+}

@@ -9,7 +9,8 @@ view,
 text,
 button,
 input,
-textarea {
+textarea,
+image {
   box-sizing: border-box;
 }
 
@@ -24,9 +25,40 @@ button[disabled] {
 }
 
 .page {
+  position: relative;
   min-height: 100vh;
   padding: 28rpx;
   padding-bottom: 56rpx;
+  overflow-x: hidden;
+}
+
+.theme-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.profile-head,
+.goal-panel,
+.section,
+.actions,
+.hero,
+.stats-grid,
+.submit-button,
+.training-hero,
+.summary-panel,
+.filter-row,
+.record-list,
+.clear-button,
+.manage-head,
+.page > button,
+.page > pet-dog {
+  position: relative;
+  z-index: 1;
 }
 
 .section {
@@ -111,4 +143,134 @@ button[disabled] {
   padding: 56rpx 28rpx;
   color: #7a8494;
   text-align: center;
+}
+
+.theme-kobe {
+  background-color: #12071f;
+  background-image: linear-gradient(180deg, rgba(18, 7, 31, 0.12) 0%, rgba(18, 7, 31, 0.4) 360rpx, #fbf4df 760rpx), url("/assets/theme/theme-kobe.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.theme-lol {
+  background-color: #061628;
+  background-image: linear-gradient(180deg, rgba(6, 22, 40, 0.04) 0%, rgba(6, 22, 40, 0.5) 420rpx, #f6f1e4 820rpx), url("/assets/theme/theme-lol.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.theme-ios26 {
+  background-color: #f7fbff;
+  background-image: linear-gradient(180deg, rgba(247, 251, 255, 0.08) 0%, rgba(247, 251, 255, 0.42) 420rpx, #f7fbff 900rpx), url("/assets/theme/theme-ios26.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.theme-nba {
+  background-color: #071426;
+  background-image: linear-gradient(180deg, rgba(7, 20, 38, 0.04) 0%, rgba(7, 20, 38, 0.52) 420rpx, #f5f7fc 820rpx), url("/assets/theme/theme-nba.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.theme-kobe .panel {
+  border-color: rgba(86, 43, 132, 0.18);
+  background: #fffaf0;
+  box-shadow: 0 14rpx 36rpx rgba(50, 24, 91, 0.1);
+}
+
+.theme-lol .panel {
+  border-color: rgba(200, 155, 60, 0.24);
+  background: #fffdf7;
+  box-shadow: 0 14rpx 36rpx rgba(7, 26, 47, 0.1);
+}
+
+.theme-ios26 .panel {
+  border-color: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 18rpx 44rpx rgba(46, 91, 145, 0.14);
+  -webkit-backdrop-filter: blur(28rpx) saturate(1.6);
+  backdrop-filter: blur(28rpx) saturate(1.6);
+}
+
+.theme-nba .panel {
+  border-color: rgba(23, 64, 139, 0.18);
+  background: #ffffff;
+  box-shadow: 0 14rpx 36rpx rgba(23, 64, 139, 0.1);
+}
+
+.theme-kobe .section-title,
+.theme-kobe .stat-value,
+.theme-kobe .overview-value,
+.theme-kobe .settings-title,
+.theme-kobe .achievement-title {
+  color: #2b145f;
+}
+
+.theme-lol .section-title,
+.theme-lol .stat-value,
+.theme-lol .overview-value,
+.theme-lol .settings-title,
+.theme-lol .achievement-title {
+  color: #071a2f;
+}
+
+.theme-ios26 .section-title,
+.theme-ios26 .stat-value,
+.theme-ios26 .overview-value,
+.theme-ios26 .settings-title,
+.theme-ios26 .achievement-title {
+  color: #111827;
+}
+
+.theme-nba .section-title,
+.theme-nba .stat-value,
+.theme-nba .overview-value,
+.theme-nba .settings-title,
+.theme-nba .achievement-title {
+  color: #17408b;
+}
+
+.theme-kobe .primary-button {
+  background: #2b145f;
+  color: #f5b301;
+}
+
+.theme-lol .primary-button {
+  background: #071a2f;
+  color: #d9b35d;
+}
+
+.theme-ios26 .primary-button {
+  background: #007aff;
+}
+
+.theme-nba .primary-button {
+  background: #17408b;
+}
+
+.theme-kobe .ghost-button {
+  color: #2b145f;
+  background: #f4e7bf;
+}
+
+.theme-lol .ghost-button {
+  color: #071a2f;
+  background: #eee3ca;
+}
+
+.theme-ios26 .ghost-button {
+  color: #0b65c2;
+  background: rgba(234, 244, 255, 0.72);
+  -webkit-backdrop-filter: blur(18rpx) saturate(1.35);
+  backdrop-filter: blur(18rpx) saturate(1.35);
+}
+
+.theme-nba .ghost-button {
+  color: #17408b;
+  background: #e8effb;
 }

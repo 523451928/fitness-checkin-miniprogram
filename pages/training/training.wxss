@@ -301,3 +301,120 @@
   color: #ffffff;
   background: #172033;
 }
+
+.training-page.theme-kobe {
+  background-color: #12071f;
+  background-image: linear-gradient(180deg, rgba(18, 7, 31, 0.08) 0, rgba(18, 7, 31, 0.54) 450rpx, #fbf4df 900rpx), url("/assets/theme/theme-kobe.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.training-page.theme-lol {
+  background-color: #061628;
+  background-image: linear-gradient(180deg, rgba(6, 22, 40, 0.1) 0, rgba(6, 22, 40, 0.58) 450rpx, #f6f1e4 900rpx), url("/assets/theme/theme-lol.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.training-page.theme-ios26 {
+  background-color: #f7fbff;
+  background-image: linear-gradient(180deg, rgba(247, 251, 255, 0.1) 0, rgba(247, 251, 255, 0.5) 450rpx, #f7fbff 940rpx), url("/assets/theme/theme-ios26.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.training-page.theme-nba {
+  background-color: #071426;
+  background-image: linear-gradient(180deg, rgba(7, 20, 38, 0.1) 0, rgba(7, 20, 38, 0.6) 450rpx, #f5f7fc 900rpx), url("/assets/theme/theme-nba.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.training-page.theme-kobe .training-hero,
+.training-page.theme-kobe .timer-button-primary {
+  background: #2b145f;
+  color: #f5b301;
+}
+
+.training-page.theme-lol .training-hero,
+.training-page.theme-lol .timer-button-primary {
+  background: #071a2f;
+  color: #d9b35d;
+}
+
+.training-page.theme-ios26 .training-hero {
+  background: rgba(255, 255, 255, 0.58);
+  color: #111827;
+  -webkit-backdrop-filter: blur(28rpx) saturate(1.6);
+  backdrop-filter: blur(28rpx) saturate(1.6);
+}
+
+.training-page.theme-ios26 .timer-button-primary,
+.training-page.theme-ios26 .clock-hand,
+.training-page.theme-ios26 .clock-center,
+.training-page.theme-ios26 .timer-progress-bar {
+  background: #007aff;
+}
+
+.training-page.theme-nba .training-hero,
+.training-page.theme-nba .timer-button-primary {
+  background: #17408b;
+}
+
+.training-page.theme-nba .timer-button-dark {
+  background: #c8102e;
+}
+
+.training-page.theme-kobe .clock-ring {
+  border-color: #f5b301;
+}
+
+.training-page.theme-lol .clock-ring {
+  border-color: #c89b3c;
+}
+
+.training-page.theme-ios26 .clock-ring {
+  border-color: #007aff;
+}
+
+.training-page.theme-nba .clock-ring {
+  border-color: #c8102e;
+}
+
+.training-page.theme-kobe .timer-preset-active,
+.training-page.theme-kobe .timer-topline-value {
+  color: #2b145f;
+  background: #fff2bf;
+}
+
+.training-page.theme-lol .timer-preset-active,
+.training-page.theme-lol .timer-topline-value {
+  color: #071a2f;
+  background: #f8edcc;
+}
+
+.training-page.theme-ios26 .timer-preset-active,
+.training-page.theme-ios26 .timer-topline-value {
+  color: #007aff;
+  background: #edf6ff;
+}
+
+.training-page.theme-nba .timer-preset-active,
+.training-page.theme-nba .timer-topline-value {
+  color: #c8102e;
+  background: #fff0f3;
+}
+
+.training-page.theme-ios26 .timer-panel,
+.training-page.theme-ios26 .clock-face,
+.training-page.theme-ios26 .clock-ring,
+.training-page.theme-ios26 .timer-preset,
+.training-page.theme-ios26 .timer-button-secondary {
+  background: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(26rpx) saturate(1.55);
+  backdrop-filter: blur(26rpx) saturate(1.55);
+}

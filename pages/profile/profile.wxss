@@ -98,6 +98,55 @@
   font-size: 24rpx;
 }
 
+.settings-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  min-height: 128rpx;
+  padding: 24rpx;
+}
+
+.settings-switch-card {
+  margin-top: 16rpx;
+}
+
+.settings-title {
+  display: block;
+  color: #172033;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.settings-desc {
+  display: block;
+  margin-top: 10rpx;
+  color: #7a8494;
+  font-size: 24rpx;
+  line-height: 1.35;
+}
+
+.settings-side {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex: 0 0 auto;
+}
+
+.settings-count {
+  color: #0f8f72;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.settings-arrow {
+  width: 18rpx;
+  height: 18rpx;
+  border-top: 4rpx solid #9aa5b5;
+  border-right: 4rpx solid #9aa5b5;
+  transform: rotate(45deg);
+}
+
 .achievement-list {
   display: grid;
   gap: 16rpx;
@@ -142,4 +191,154 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16rpx;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.theme-card {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  min-height: 126rpx;
+  padding: 20rpx;
+}
+
+.theme-card-active {
+  border-color: rgba(15, 143, 114, 0.74);
+  box-shadow: 0 14rpx 36rpx rgba(15, 143, 114, 0.12);
+}
+
+.theme-card-kobe.theme-card-active {
+  border-color: #f5b301;
+  box-shadow: 0 14rpx 36rpx rgba(43, 20, 95, 0.14);
+}
+
+.theme-card-lol.theme-card-active {
+  border-color: #c89b3c;
+  box-shadow: 0 14rpx 36rpx rgba(7, 26, 47, 0.14);
+}
+
+.theme-card-ios26.theme-card-active {
+  border-color: #007aff;
+  box-shadow: 0 14rpx 36rpx rgba(0, 122, 255, 0.14);
+}
+
+.theme-card-nba.theme-card-active {
+  border-color: #c8102e;
+  box-shadow: 0 14rpx 36rpx rgba(200, 16, 46, 0.14);
+}
+
+.theme-swatch {
+  width: 54rpx;
+  height: 54rpx;
+  flex: 0 0 54rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 8rpx 18rpx rgba(15, 29, 48, 0.12);
+}
+
+.theme-card-default .theme-swatch {
+  background: linear-gradient(135deg, #0f8f72 0%, #0b1220 100%);
+}
+
+.theme-card-kobe .theme-swatch {
+  background: linear-gradient(135deg, #2b145f 0%, #f5b301 100%);
+}
+
+.theme-card-lol .theme-swatch {
+  background: linear-gradient(135deg, #071a2f 0%, #c89b3c 100%);
+}
+
+.theme-card-ios26 .theme-swatch {
+  background: linear-gradient(135deg, #f8fbff 0%, #007aff 100%);
+}
+
+.theme-card-nba .theme-swatch {
+  background: linear-gradient(135deg, #17408b 0%, #c8102e 100%);
+}
+
+.theme-name {
+  display: block;
+  color: #172033;
+  font-size: 27rpx;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.theme-desc {
+  display: block;
+  margin-top: 8rpx;
+  color: #7a8494;
+  font-size: 21rpx;
+  line-height: 1.28;
+}
+
+.profile-page.theme-kobe {
+  background-color: #12071f;
+  background-image: linear-gradient(180deg, rgba(18, 7, 31, 0.08) 0, rgba(18, 7, 31, 0.5) 430rpx, #fbf4df 880rpx), url("/assets/theme/theme-kobe.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.profile-page.theme-lol {
+  background-color: #061628;
+  background-image: linear-gradient(180deg, rgba(6, 22, 40, 0.08) 0, rgba(6, 22, 40, 0.55) 430rpx, #f6f1e4 900rpx), url("/assets/theme/theme-lol.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.profile-page.theme-ios26 {
+  background-color: #f7fbff;
+  background-image: linear-gradient(180deg, rgba(247, 251, 255, 0.1) 0, rgba(247, 251, 255, 0.48) 430rpx, #f7fbff 940rpx), url("/assets/theme/theme-ios26.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.profile-page.theme-nba {
+  background-color: #071426;
+  background-image: linear-gradient(180deg, rgba(7, 20, 38, 0.08) 0, rgba(7, 20, 38, 0.56) 430rpx, #f5f7fc 900rpx), url("/assets/theme/theme-nba.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.profile-page.theme-ios26 .goal-panel,
+.profile-page.theme-ios26 .overview-card,
+.profile-page.theme-ios26 .settings-card,
+.profile-page.theme-ios26 .theme-card,
+.profile-page.theme-ios26 .achievement {
+  background: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(26rpx) saturate(1.55);
+  backdrop-filter: blur(26rpx) saturate(1.55);
+}
+
+.profile-page.theme-kobe .goal-number,
+.profile-page.theme-kobe .settings-count,
+.profile-page.theme-kobe .achievement-status {
+  color: #7b4ac6;
+}
+
+.profile-page.theme-lol .goal-number,
+.profile-page.theme-lol .settings-count,
+.profile-page.theme-lol .achievement-status {
+  color: #9d7422;
+}
+
+.profile-page.theme-ios26 .goal-number,
+.profile-page.theme-ios26 .settings-count,
+.profile-page.theme-ios26 .achievement-status {
+  color: #007aff;
+}
+
+.profile-page.theme-nba .goal-number,
+.profile-page.theme-nba .settings-count,
+.profile-page.theme-nba .achievement-status {
+  color: #c8102e;
 }

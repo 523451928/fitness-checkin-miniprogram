@@ -473,3 +473,95 @@
 .clear-button {
   margin-top: 22rpx;
 }
+
+.history-page.theme-kobe {
+  background-color: #12071f;
+  background-image: linear-gradient(180deg, rgba(18, 7, 31, 0.08) 0, rgba(18, 7, 31, 0.52) 430rpx, #fbf4df 900rpx), url("/assets/theme/theme-kobe.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.history-page.theme-lol {
+  background-color: #061628;
+  background-image: linear-gradient(180deg, rgba(6, 22, 40, 0.08) 0, rgba(6, 22, 40, 0.56) 430rpx, #f6f1e4 900rpx), url("/assets/theme/theme-lol.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.history-page.theme-ios26 {
+  background-color: #f7fbff;
+  background-image: linear-gradient(180deg, rgba(247, 251, 255, 0.08) 0, rgba(247, 251, 255, 0.5) 430rpx, #f7fbff 940rpx), url("/assets/theme/theme-ios26.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.history-page.theme-nba {
+  background-color: #071426;
+  background-image: linear-gradient(180deg, rgba(7, 20, 38, 0.08) 0, rgba(7, 20, 38, 0.58) 430rpx, #f5f7fc 900rpx), url("/assets/theme/theme-nba.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.history-page.theme-kobe .summary-panel {
+  background: #2b145f;
+  color: #f5b301;
+}
+
+.history-page.theme-lol .summary-panel {
+  background: #071a2f;
+  color: #d9b35d;
+}
+
+.history-page.theme-ios26 .summary-panel {
+  background: rgba(255, 255, 255, 0.58);
+  color: #111827;
+  -webkit-backdrop-filter: blur(28rpx) saturate(1.6);
+  backdrop-filter: blur(28rpx) saturate(1.6);
+}
+
+.history-page.theme-nba .summary-panel {
+  background: #17408b;
+}
+
+.history-page.theme-kobe .summary-badge,
+.history-page.theme-kobe .filter-chip-active,
+.history-page.theme-kobe .calendar-cell-done .calendar-day {
+  background: #f5b301;
+  color: #2b145f;
+}
+
+.history-page.theme-lol .summary-badge,
+.history-page.theme-lol .filter-chip-active,
+.history-page.theme-lol .calendar-cell-done .calendar-day {
+  background: #c89b3c;
+  color: #071a2f;
+}
+
+.history-page.theme-ios26 .summary-badge,
+.history-page.theme-ios26 .filter-chip-active,
+.history-page.theme-ios26 .calendar-cell-done .calendar-day {
+  background: #007aff;
+  color: #ffffff;
+}
+
+.history-page.theme-nba .summary-badge,
+.history-page.theme-nba .filter-chip-active,
+.history-page.theme-nba .calendar-cell-done .calendar-day {
+  background: #c8102e;
+  color: #ffffff;
+}
+
+.history-page.theme-ios26 .calendar-panel,
+.history-page.theme-ios26 .record-card,
+.history-page.theme-ios26 .empty,
+.history-page.theme-ios26 .filter-chip,
+.history-page.theme-ios26 .calendar-nav,
+.history-page.theme-ios26 .calendar-detail {
+  background: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(26rpx) saturate(1.55);
+  backdrop-filter: blur(26rpx) saturate(1.55);
+}

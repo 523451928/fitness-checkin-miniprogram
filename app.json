@@ -3,7 +3,8 @@
     "pages/index/index",
     "pages/training/training",
     "pages/history/history",
-    "pages/profile/profile"
+    "pages/profile/profile",
+    "pages/workouts/manage"
   ],
   "window": {
     "navigationBarTitleText": "燃动打卡",

@@ -8,8 +8,12 @@ const {
   getMonthLabel,
   buildStats,
   getHolidayInfo,
-  buildDateMood
+  buildDateMood,
+  getWorkoutTypes,
+  getEnabledWorkoutTypes
 } = require('../../utils/fitness')
+const { getAppTheme, applyAppTheme } = require('../../utils/theme')
+const { isPetVisible } = require('../../utils/pet-setting')
 const { tapFeedback } = require('../../utils/feedback')
 const { emitPetLook } = require('../../utils/pet-events')
 
@@ -17,14 +21,7 @@ const weekdayNames = ['一', '二', '三', '四', '五', '六', '日']
 
 Page({
   data: {
-    workoutTypes: [
-      { name: '力量训练', defaultDuration: 45, defaultCalories: 260 },
-      { name: '跑步', defaultDuration: 35, defaultCalories: 320 },
-      { name: '骑行', defaultDuration: 50, defaultCalories: 360 },
-      { name: '俯卧撑', defaultDuration: 20, defaultCalories: 150 },
-      { name: '仰卧起坐', defaultDuration: 20, defaultCalories: 130 },
-      { name: '自由训练', defaultDuration: 40, defaultCalories: 220 }
-    ],
+    workoutTypes: [],
     intensities: ['轻松', '适中', '高强度'],
     activeTypeIndex: 0,
     intensityIndex: 1,
@@ -35,6 +32,9 @@ Page({
     heroCopy: '保持稳定节奏，比一次爆发更重要',
     heroKicker: 'TODAY',
     todayMood: buildDateMood(),
+    themeClass: 'theme-default',
+    themeBackground: '',
+    petVisible: true,
     submitText: '完成打卡',
     submitting: false,
     goal: 4,
@@ -63,6 +63,9 @@ Page({
     const stats = buildStats(records)
     const todayRecord = getTodayRecord()
     const goal = getGoal()
+    const theme = applyAppTheme(getAppTheme())
+    const enabledWorkoutTypes = getEnabledWorkoutTypes()
+    const workoutTypes = enabledWorkoutTypes.length > 0 ? enabledWorkoutTypes : getWorkoutTypes()
     const checkedDateSet = new Set(records.map((record) => record.date))
     const todayMood = buildDateMood(stats.today, todayRecord)
 
@@ -79,12 +82,25 @@ Page({
       }
     })
 
+    const previousType = this.data.workoutTypes[this.data.activeTypeIndex]
+    const targetTypeName = todayRecord
+      ? todayRecord.type
+      : (previousType ? previousType.name : '')
+    const matchedTypeIndex = workoutTypes.findIndex((type) => type.name === targetTypeName)
+    const activeTypeIndex = matchedTypeIndex >= 0 ? matchedTypeIndex : 0
+    const activeType = workoutTypes[activeTypeIndex]
+
     const nextData = {
       stats,
       goal,
+      workoutTypes,
+      activeTypeIndex,
       weekDays,
       todayRecord,
       todayMood,
+      themeClass: theme.className,
+      themeBackground: theme.backgroundImage,
+      petVisible: isPetVisible(),
       heroKicker: todayMood.kicker,
       heroTitle: todayRecord ? todayMood.doneTitle : todayMood.title,
       heroCopy: todayRecord ? todayMood.doneCopy : todayMood.copy,
@@ -92,12 +108,13 @@ Page({
     }
 
     if (todayRecord) {
-      const activeTypeIndex = this.data.workoutTypes.findIndex((type) => type.name === todayRecord.type)
-      nextData.activeTypeIndex = activeTypeIndex >= 0 ? activeTypeIndex : 0
       nextData.duration = todayRecord.duration
       nextData.calories = todayRecord.calories
       nextData.intensityIndex = Math.max(0, this.data.intensities.indexOf(todayRecord.intensity))
       nextData.note = todayRecord.note || ''
+    } else if (activeType) {
+      nextData.duration = activeType.defaultDuration
+      nextData.calories = activeType.defaultCalories
     }
 
     this.setData(nextData)
@@ -107,6 +124,9 @@ Page({
     tapFeedback()
     const activeTypeIndex = Number(event.currentTarget.dataset.index)
     const type = this.data.workoutTypes[activeTypeIndex]
+    if (!type) {
+      return
+    }
     this.setData({
       activeTypeIndex,
       duration: type.defaultDuration,
@@ -163,6 +183,9 @@ Page({
 
   estimateCalories(duration) {
     const type = this.data.workoutTypes[this.data.activeTypeIndex]
+    if (!type) {
+      return 0
+    }
     return Math.round((duration / type.defaultDuration) * type.defaultCalories)
   },
 
@@ -192,6 +215,16 @@ Page({
 
     const date = formatDate()
     const currentType = this.data.workoutTypes[this.data.activeTypeIndex]
+    if (!currentType) {
+      this.setData({
+        submitting: false
+      })
+      wx.showToast({
+        title: '请先启用训练项',
+        icon: 'none'
+      })
+      return
+    }
     const record = {
       id: this.data.todayRecord ? this.data.todayRecord.id : `${date}-${Date.now()}`,
       date,

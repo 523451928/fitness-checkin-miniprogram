@@ -1,4 +1,5 @@
-<view class="page index-page {{todayMood.themeClass}}" bindtouchstart="notifyPetLook" bindtouchmove="notifyPetLook">
+<view class="page index-page {{todayMood.themeClass}} {{themeClass}}" bindtouchstart="notifyPetLook" bindtouchmove="notifyPetLook">
+  <image class="theme-background" wx:if="{{themeBackground}}" src="{{themeBackground}}" mode="aspectFill"></image>
   <view class="hero {{todayMood.themeClass}}">
     <view>
       <text class="hero-kicker">{{heroKicker}}</text>
@@ -85,5 +86,5 @@
   </view>
 
   <button class="primary-button submit-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="120" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitCheckin">{{submitText}}</button>
-  <pet-dog />
+  <pet-dog wx:if="{{petVisible}}" />
 </view>

@@ -1,5 +1,7 @@
 const { tapFeedback } = require('../../utils/feedback')
 const { emitPetLook } = require('../../utils/pet-events')
+const { getAppTheme, applyAppTheme } = require('../../utils/theme')
+const { isPetVisible } = require('../../utils/pet-setting')
 
 const formatTimer = (seconds) => {
   const safeSeconds = Math.max(0, Math.floor(seconds || 0))
@@ -26,10 +28,19 @@ Page({
     timerProgress: 100,
     clockHandDeg: 0,
     timerStatus: 'ready',
-    timerStatusText: '准备计时'
+    timerStatusText: '准备计时',
+    themeClass: 'theme-default',
+    themeBackground: '',
+    petVisible: true
   },
 
   onShow() {
+    const theme = applyAppTheme(getAppTheme())
+    this.setData({
+      themeClass: theme.className,
+      themeBackground: theme.backgroundImage,
+      petVisible: isPetVisible()
+    })
     if (this.data.timerStatus === 'running') {
       this.resumeTimer()
     }

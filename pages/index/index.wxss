@@ -337,3 +337,121 @@
 .submit-button {
   margin-top: 30rpx;
 }
+
+.index-page.theme-kobe {
+  background-color: #12071f;
+  background-image: linear-gradient(180deg, rgba(18, 7, 31, 0.08) 0, rgba(18, 7, 31, 0.56) 430rpx, #fbf4df 860rpx), url("/assets/theme/theme-kobe.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.index-page.theme-lol {
+  background-color: #061628;
+  background-image: linear-gradient(180deg, rgba(6, 22, 40, 0.14) 0, rgba(6, 22, 40, 0.58) 460rpx, #f6f1e4 900rpx), url("/assets/theme/theme-lol.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.index-page.theme-ios26 {
+  background-color: #f7fbff;
+  background-image: linear-gradient(180deg, rgba(247, 251, 255, 0.08) 0, rgba(247, 251, 255, 0.48) 440rpx, #f7fbff 940rpx), url("/assets/theme/theme-ios26.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.index-page.theme-nba {
+  background-color: #071426;
+  background-image: linear-gradient(180deg, rgba(7, 20, 38, 0.16) 0, rgba(7, 20, 38, 0.6) 460rpx, #f5f7fc 900rpx), url("/assets/theme/theme-nba.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%, cover;
+}
+
+.index-page.theme-kobe .hero {
+  color: #f9d66b;
+}
+
+.index-page.theme-lol .hero {
+  color: #e6c878;
+}
+
+.index-page.theme-ios26 .hero {
+  color: #111827;
+}
+
+.index-page.theme-nba .hero {
+  color: #ffffff;
+}
+
+.index-page.theme-ios26 .hero-copy,
+.index-page.theme-ios26 .hero-kicker,
+.index-page.theme-ios26 .hero-label {
+  color: rgba(17, 24, 39, 0.62);
+}
+
+.index-page.theme-ios26 .form-panel,
+.index-page.theme-ios26 .type-card,
+.index-page.theme-ios26 .stat,
+.index-page.theme-ios26 .week-panel,
+.index-page.theme-ios26 .number-stepper,
+.index-page.theme-ios26 .calorie-input,
+.index-page.theme-ios26 .note-input,
+.index-page.theme-ios26 .segmented {
+  background: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(26rpx) saturate(1.55);
+  backdrop-filter: blur(26rpx) saturate(1.55);
+}
+
+.index-page.theme-kobe .pulse,
+.index-page.theme-kobe .type-card-active,
+.index-page.theme-kobe .segment-active {
+  background: #fff2bf;
+}
+
+.index-page.theme-kobe .type-card-active {
+  border-color: #f5b301;
+}
+
+.index-page.theme-kobe .week-day-done .week-dot,
+.index-page.theme-kobe .submit-button {
+  border-color: #f5b301;
+  background: #2b145f;
+  color: #f5b301;
+}
+
+.index-page.theme-lol .type-card-active {
+  border-color: #c89b3c;
+  background: #fff7df;
+}
+
+.index-page.theme-lol .week-day-done .week-dot,
+.index-page.theme-lol .submit-button {
+  border-color: #c89b3c;
+  background: #071a2f;
+  color: #d9b35d;
+}
+
+.index-page.theme-ios26 .type-card-active {
+  border-color: #007aff;
+  background: #edf6ff;
+}
+
+.index-page.theme-ios26 .week-day-done .week-dot,
+.index-page.theme-ios26 .submit-button {
+  border-color: #007aff;
+  background: #007aff;
+}
+
+.index-page.theme-nba .type-card-active {
+  border-color: #c8102e;
+  background: #fff0f3;
+}
+
+.index-page.theme-nba .week-day-done .week-dot,
+.index-page.theme-nba .submit-button {
+  border-color: #c8102e;
+  background: #c8102e;
+}

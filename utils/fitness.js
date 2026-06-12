@@ -1,9 +1,19 @@
 const RECORD_KEY = 'fitness_records_v1'
 const GOAL_KEY = 'fitness_weekly_goal_v1'
+const WORKOUT_TYPES_KEY = 'fitness_workout_types_v1'
 const WORKOUT_TYPE_ALIASES = {
   '瑜伽拉伸': '俯卧撑',
   HIIT: '仰卧起坐'
 }
+
+const DEFAULT_WORKOUT_TYPES = [
+  { id: 'system-strength', name: '力量训练', defaultDuration: 45, defaultCalories: 260, enabled: true, order: 0, builtin: true },
+  { id: 'system-run', name: '跑步', defaultDuration: 35, defaultCalories: 320, enabled: true, order: 1, builtin: true },
+  { id: 'system-bike', name: '骑行', defaultDuration: 50, defaultCalories: 360, enabled: true, order: 2, builtin: true },
+  { id: 'system-pushup', name: '俯卧撑', defaultDuration: 20, defaultCalories: 150, enabled: true, order: 3, builtin: true },
+  { id: 'system-situp', name: '仰卧起坐', defaultDuration: 20, defaultCalories: 130, enabled: true, order: 4, builtin: true },
+  { id: 'system-free', name: '自由训练', defaultDuration: 40, defaultCalories: 220, enabled: true, order: 5, builtin: true }
+]
 
 const pad = (value) => String(value).padStart(2, '0')
 const DAY_MS = 86400000
@@ -121,6 +131,169 @@ const normalizeRecord = (record) => ({
   ...record,
   type: normalizeWorkoutType(record.type)
 })
+
+const cloneWorkoutType = (type, index = 0) => {
+  const source = type || {}
+  return {
+    id: source.id || `workout-${index}-${Date.now()}`,
+    name: String(source.name || '').trim(),
+    defaultDuration: Math.max(1, Number(source.defaultDuration) || 0),
+    defaultCalories: Math.max(0, Number(source.defaultCalories) || 0),
+    enabled: source.enabled !== false,
+    order: Number.isFinite(Number(source.order)) ? Number(source.order) : index,
+    builtin: Boolean(source.builtin)
+  }
+}
+
+const normalizeWorkoutTypes = (types = []) => {
+  const source = Array.isArray(types) && types.length > 0 ? types : DEFAULT_WORKOUT_TYPES
+  return source
+    .map(cloneWorkoutType)
+    .filter((item) => item.name)
+    .sort((a, b) => a.order - b.order)
+    .map((item, index) => ({
+      ...item,
+      order: index
+    }))
+}
+
+const getWorkoutTypes = () => {
+  const stored = wx.getStorageSync(WORKOUT_TYPES_KEY)
+  const normalized = normalizeWorkoutTypes(stored)
+  if (!stored || !Array.isArray(stored) || stored.length === 0) {
+    wx.setStorageSync(WORKOUT_TYPES_KEY, normalized)
+  }
+  return normalized
+}
+
+const setWorkoutTypes = (types) => {
+  const normalized = normalizeWorkoutTypes(types)
+  wx.setStorageSync(WORKOUT_TYPES_KEY, normalized)
+  return normalized
+}
+
+const createWorkoutTypeId = () => `workout-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`
+
+const addWorkoutType = (type) => {
+  const list = getWorkoutTypes()
+  const hasEnabledType = list.some((item) => item.enabled !== false)
+  const nextItem = cloneWorkoutType({
+    ...type,
+    id: createWorkoutTypeId(),
+    enabled: hasEnabledType ? type.enabled !== false : true,
+    order: list.length
+  }, list.length)
+
+  const nextList = [...list, nextItem]
+  return setWorkoutTypes(nextList)
+}
+
+const updateWorkoutType = (id, patch) => {
+  const current = getWorkoutTypes()
+  const target = current.find((item) => item.id === id)
+  if (!target) {
+    return current
+  }
+
+  const enabledCount = current.filter((item) => item.enabled !== false).length
+  const safePatch = {
+    ...patch
+  }
+
+  if (target.enabled !== false && safePatch.enabled === false && enabledCount <= 1) {
+    safePatch.enabled = true
+  }
+
+  const nextList = current.map((item) => {
+    if (item.id !== id) {
+      return item
+    }
+    return cloneWorkoutType({
+      ...item,
+      ...safePatch,
+      id: item.id,
+      builtin: item.builtin
+    }, item.order)
+  })
+
+  return setWorkoutTypes(nextList)
+}
+
+const deleteWorkoutType = (id) => {
+  const current = getWorkoutTypes()
+  if (current.length <= 1) {
+    return current
+  }
+
+  const nextList = current.filter((item) => item.id !== id).map((item, index) => ({
+    ...item,
+    order: index
+  }))
+
+  if (nextList.length > 0 && !nextList.some((item) => item.enabled !== false)) {
+    nextList[0].enabled = true
+  }
+
+  return setWorkoutTypes(nextList)
+}
+
+const moveWorkoutType = (id, direction) => {
+  const current = getWorkoutTypes()
+  const index = current.findIndex((item) => item.id === id)
+  const targetIndex = index + direction
+  if (index < 0 || targetIndex < 0 || targetIndex >= current.length) {
+    return current
+  }
+
+  const nextList = current.slice()
+  const [moved] = nextList.splice(index, 1)
+  nextList.splice(targetIndex, 0, moved)
+
+  return setWorkoutTypes(nextList.map((item, order) => ({
+    ...item,
+    order
+  })))
+}
+
+const toggleWorkoutTypeEnabled = (id) => {
+  const current = getWorkoutTypes()
+  const target = current.find((item) => item.id === id)
+  if (!target) {
+    return current
+  }
+
+  const enabledCount = current.filter((item) => item.enabled !== false).length
+  if (target.enabled !== false && enabledCount <= 1) {
+    return current
+  }
+
+  return updateWorkoutType(id, {
+    enabled: !target.enabled
+  })
+}
+
+const getEnabledWorkoutTypes = () => getWorkoutTypes().filter((item) => item.enabled !== false)
+
+const getWorkoutTypeByName = (name) => {
+  const normalizedName = normalizeWorkoutType(name)
+  return getWorkoutTypes().find((item) => item.name === normalizedName) || null
+}
+
+const buildWorkoutTypeFilters = (records = getRecords()) => {
+  const currentTypes = getWorkoutTypes()
+  const recordTypeNames = Array.from(
+    new Set((records || []).map((record) => normalizeWorkoutType(record.type)).filter(Boolean))
+  )
+
+  const orderedNames = currentTypes.map((type) => type.name)
+  recordTypeNames.forEach((name) => {
+    if (!orderedNames.includes(name)) {
+      orderedNames.push(name)
+    }
+  })
+
+  return ['全部', ...orderedNames]
+}
 
 const getRecords = () => {
   const records = wx.getStorageSync(RECORD_KEY) || []
@@ -329,9 +502,20 @@ module.exports = {
   setRecords,
   getGoal,
   setGoal,
+  WORKOUT_TYPES_KEY,
   getTodayRecord,
   saveRecord,
   deleteRecord,
+  getWorkoutTypes,
+  setWorkoutTypes,
+  addWorkoutType,
+  updateWorkoutType,
+  deleteWorkoutType,
+  moveWorkoutType,
+  toggleWorkoutTypeEnabled,
+  getEnabledWorkoutTypes,
+  getWorkoutTypeByName,
+  buildWorkoutTypeFilters,
   getWeekDates,
   getMonthLabel,
   buildStats,

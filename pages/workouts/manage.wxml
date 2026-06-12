@@ -1,0 +1,73 @@
+<view class="page workout-manage-page {{themeClass}}" bindtouchstart="notifyPetLook" bindtouchmove="notifyPetLook">
+  <image class="theme-background" wx:if="{{themeBackground}}" src="{{themeBackground}}" mode="aspectFill"></image>
+  <view class="manage-head">
+    <view>
+      <text class="manage-title">训练项管理</text>
+      <text class="manage-subtitle">控制打卡页展示的训练项目和默认数据</text>
+    </view>
+    <button class="mini-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" bindtap="createWorkout">新增</button>
+  </view>
+
+  <view class="section">
+    <view class="workout-list">
+      <view class="workout-card panel {{selectedWorkoutId === item.id ? 'workout-card-active' : ''}}" wx:for="{{workoutTypes}}" wx:key="id" data-id="{{item.id}}" bindtap="selectWorkout">
+        <view class="workout-main">
+          <view class="workout-title-row">
+            <text class="workout-name">{{item.name}}</text>
+            <text class="workout-state {{item.enabled !== false ? 'workout-state-on' : 'workout-state-off'}}">{{item.enabled !== false ? '启用中' : '已禁用'}}</text>
+            <text class="workout-tag" wx:if="{{item.builtin}}">默认</text>
+          </view>
+          <text class="workout-meta">{{item.defaultDuration}}分钟 · {{item.defaultCalories}}千卡 · 排序 {{index + 1}}</text>
+        </view>
+        <view class="workout-actions">
+          <view class="sort-button {{index === 0 ? 'sort-button-disabled' : ''}}" data-id="{{item.id}}" data-step="-1" catchtap="moveWorkout">上移</view>
+          <view class="sort-button {{index === workoutTypes.length - 1 ? 'sort-button-disabled' : ''}}" data-id="{{item.id}}" data-step="1" catchtap="moveWorkout">下移</view>
+          <view class="action-button" data-id="{{item.id}}" catchtap="toggleWorkout">{{item.enabled !== false ? '禁用' : '启用'}}</view>
+          <view class="action-button action-button-danger" data-id="{{item.id}}" catchtap="deleteWorkout">删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="editor-panel panel">
+      <view class="editor-head">
+        <view>
+          <text class="editor-title">{{editorMode === 'create' ? '新增训练项' : '编辑训练项'}}</text>
+          <text class="editor-copy">{{editorMode === 'create' ? '保存后会出现在打卡页' : '保存后同步到打卡页和记录筛选'}}</text>
+        </view>
+        <view class="editor-switch">
+          <text>启用</text>
+          <switch checked="{{formEnabled}}" color="#0f8f72" bindchange="onEnabledChange" />
+        </view>
+      </view>
+
+      <view class="editor-field">
+        <text class="editor-label">名称</text>
+        <input class="editor-input" type="text" value="{{formName}}" maxlength="12" placeholder="例如：深蹲" data-field="formName" bindinput="onEditorInput" />
+      </view>
+
+      <view class="editor-grid">
+        <view class="editor-field">
+          <text class="editor-label">默认时长</text>
+          <view class="editor-number">
+            <input class="editor-number-input" type="number" value="{{formDuration}}" data-field="formDuration" bindinput="onEditorInput" />
+            <text class="editor-unit">分钟</text>
+          </view>
+        </view>
+        <view class="editor-field">
+          <text class="editor-label">默认消耗</text>
+          <view class="editor-number">
+            <input class="editor-number-input" type="number" value="{{formCalories}}" data-field="formCalories" bindinput="onEditorInput" />
+            <text class="editor-unit">千卡</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="editor-actions">
+        <button class="ghost-button" hover-class="button-hover" hover-start-time="0" hover-stay-time="80" wx:if="{{editorMode === 'create'}}" bindtap="cancelCreateWorkout">取消新增</button>
+        <button class="primary-button editor-save {{editorMode === 'create' ? '' : 'editor-save-full'}}" hover-class="button-hover" hover-start-time="0" hover-stay-time="100" bindtap="saveWorkout">{{editorMode === 'create' ? '保存新增' : '保存修改'}}</button>
+      </view>
+    </view>
+  </view>
+</view>

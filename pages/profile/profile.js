@@ -3,8 +3,11 @@ const {
   setRecords,
   getGoal,
   setGoal,
-  buildStats
+  buildStats,
+  getWorkoutTypes
 } = require('../../utils/fitness')
+const { THEMES, getAppTheme, setAppTheme, applyAppTheme } = require('../../utils/theme')
+const { isPetVisible, setPetVisible } = require('../../utils/pet-setting')
 const { tapFeedback } = require('../../utils/feedback')
 const { emitPetLook } = require('../../utils/pet-events')
 
@@ -13,7 +16,16 @@ Page({
     goal: 4,
     records: [],
     stats: buildStats([]),
-    achievements: []
+    achievements: [],
+    workoutSummary: {
+      total: 0,
+      enabled: 0
+    },
+    themeOptions: THEMES,
+    activeThemeKey: 'default',
+    themeClass: 'theme-default',
+    themeBackground: '',
+    petVisible: true
   },
 
   onShow() {
@@ -35,12 +47,22 @@ Page({
     const records = getRecords()
     const stats = buildStats(records)
     const goal = getGoal()
+    const workoutTypes = getWorkoutTypes()
+    const theme = applyAppTheme(getAppTheme())
 
     this.setData({
       records,
       stats,
       goal,
-      achievements: this.buildAchievements(stats, records, goal)
+      achievements: this.buildAchievements(stats, records, goal),
+      workoutSummary: {
+        total: workoutTypes.length,
+        enabled: workoutTypes.filter((item) => item.enabled !== false).length
+      },
+      activeThemeKey: theme.key,
+      themeClass: theme.className,
+      themeBackground: theme.backgroundImage,
+      petVisible: isPetVisible()
     })
   },
 
@@ -72,10 +94,52 @@ Page({
   onGoalChange(event) {
     const goal = Number(event.detail.value)
     setGoal(goal)
-    this.refreshProfile()
+    this.setData({
+      goal,
+      achievements: this.buildAchievements(this.data.stats, this.data.records, goal)
+    })
     wx.showToast({
       title: '目标已更新',
       icon: 'success'
+    })
+  },
+
+  openWorkoutManager() {
+    tapFeedback()
+    wx.navigateTo({
+      url: '/pages/workouts/manage',
+      fail: (error) => {
+        console.error('openWorkoutManager failed', error)
+        wx.showToast({
+          title: '页面打开失败',
+          icon: 'none'
+        })
+      }
+    })
+  },
+
+  chooseTheme(event) {
+    tapFeedback()
+    const theme = setAppTheme(event.currentTarget.dataset.key)
+    this.setData({
+      activeThemeKey: theme.key,
+      themeClass: theme.className,
+      themeBackground: theme.backgroundImage
+    })
+    wx.showToast({
+      title: '主题已切换',
+      icon: 'success'
+    })
+  },
+
+  onPetVisibleChange(event) {
+    const visible = setPetVisible(event.detail.value)
+    this.setData({
+      petVisible: visible
+    })
+    wx.showToast({
+      title: visible ? '宠物已显示' : '宠物已隐藏',
+      icon: 'none'
     })
   },
 

@@ -8,16 +8,19 @@ const {
   buildMonthCalendar,
   shiftMonth,
   getHolidayInfo,
-  buildDateMood
+  buildDateMood,
+  buildWorkoutTypeFilters
 } = require('../../utils/fitness')
 const { tapFeedback } = require('../../utils/feedback')
 const { emitPetLook } = require('../../utils/pet-events')
+const { getAppTheme, applyAppTheme } = require('../../utils/theme')
+const { isPetVisible } = require('../../utils/pet-setting')
 
 Page({
   data: {
     records: [],
     filteredRecords: [],
-    filters: ['全部', '力量训练', '跑步', '骑行', '俯卧撑', '仰卧起坐', '自由训练'],
+    filters: ['全部'],
     activeFilter: '全部',
     stats: buildStats([]),
     calendarAnchor: formatDate(),
@@ -26,7 +29,10 @@ Page({
     calendarTitle: '',
     calendarPickerValue: formatDate().slice(0, 7),
     calendarWeekdays: ['一', '二', '三', '四', '五', '六', '日'],
-    calendarCells: []
+    calendarCells: [],
+    themeClass: 'theme-default',
+    themeBackground: '',
+    petVisible: true
   },
 
   onShow() {
@@ -53,6 +59,8 @@ Page({
         return holiday ? holiday.shortName : ''
       })()
     }))
+    const filters = buildWorkoutTypeFilters(records)
+    const theme = applyAppTheme(getAppTheme())
 
     const activeCalendarDate = this.data.activeCalendarDate || formatDate()
     const activeRecord = records.find((record) => record.date === activeCalendarDate)
@@ -60,13 +68,17 @@ Page({
 
     this.setData({
       records,
+      filters,
       stats: buildStats(records),
       filteredRecords: this.filterRecords(records, this.data.activeFilter),
       activeCalendarDate,
       activeCalendarMood: buildDateMood(activeCalendarDate, activeRecord),
       calendarTitle: calendar.title,
       calendarPickerValue: this.data.calendarAnchor.slice(0, 7),
-      calendarCells: calendar.cells
+      calendarCells: calendar.cells,
+      themeClass: theme.className,
+      themeBackground: theme.backgroundImage,
+      petVisible: isPetVisible()
     })
   },
 
